@@ -15,7 +15,7 @@ default_control = {
         "parameter": {  # SAMB with finite weight (float, or str of sympy const., e.g., "sqrt(2)"), or filename of z_j dict (.py file relative to model_name/info/).
             # "z1": 1.0,
         },
-        "samb_figure": False,  # save SAMB QtDraw files ?
+        "samb_figure": False,  # save SAMB QtDraw files ? True (all x, and y, z of sites and bonds with neighbor < qtdraw/max_neighbor of the model) or list of SAMB, e.g. ["x1", "y2", "z3"].
         "k_multipole": False,  # compute momentum multipole ?
         "NG_sum_rule": False,  # Nambu-Goldstone sum rule ?
     },

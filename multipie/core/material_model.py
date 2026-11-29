@@ -44,8 +44,6 @@ from multipie.util.util_material_model import (
     create_qtdraw,
     parse_samb_select,
     parse_combined_select,
-    create_atomic_samb_qtdraw,
-    create_cluster_samb_qtdraw,
     SEARCH_CELL_RANGE,
     REMOVED_MODEL_KEY,
 )
@@ -55,6 +53,7 @@ from multipie.util import util_coset
 from multipie.core.default_model import default_model
 from multipie.util.util import check_dict_keys
 from multipie.util.util_plot import plot_site, plot_bond, plot_site_samb, plot_bond_samb, plot_harmonics
+from multipie.util.util_samb_figure import draw_samb_figure, select_samb_figure
 
 logger = logging.getLogger(__name__)
 
@@ -174,80 +173,43 @@ class MaterialModel(BinaryManager):
                 print(f"save PDF to '{path}/{filename}.pdf'.")
 
     # ==================================================
-    def save_atomic_samb(self):
+    def save_samb_figure(self, tag):
         """
-        Save atomic SAMB QtDraw file.
-
-        :meta private:
-        """
-        if check_qtdraw() and self["qtdraw_prop"]["create"]:
-            from qtdraw import create_qtdraw_file
-
-            name = self["model"] + "_atomic_samb"
-            create_qtdraw_file(filename=f"{name}.qtdw", callback=lambda qtdraw: create_atomic_samb_qtdraw(qtdraw, self, name))
-
-    # ==================================================
-    def save_cluster_samb(self, site_bond):
-        """
-        Save cluster SAMB QtDraw file.
+        Save QtDraw file of an atomic (x), cluster (y) or combined (z) SAMB, "<model>_<tag>.qtdw".
 
         Args:
-            site_bond (str or list): (list of) site or bond.
+            tag (str): SAMB tag, e.g. "x1", "y2", "z3".
 
         :meta private:
         """
         if check_qtdraw() and self["qtdraw_prop"]["create"]:
             from qtdraw import create_qtdraw_file
 
-            if isinstance(site_bond, str):
-                site_bond = [site_bond]
-            name = self["model"] + "_" + "-".join(site_bond)
-
-            create_qtdraw_file(
-                filename=f"{name}.qtdw",
-                callback=lambda qtdraw: create_cluster_samb_qtdraw(qtdraw, self, site_bond, name),
-            )
+            name = self["model"] + "_" + tag
+            create_qtdraw_file(filename=f"{name}.qtdw", callback=lambda qtdraw: draw_samb_figure(qtdraw, self, tag))
 
     # ==================================================
-    def save_site_bond(self, site_bond):
+    def save_samb_qtdraw(self, samb_figure=True, verbose=None):
         """
-        Save site/bond cluster QtDraw file.
+        Save SAMB QtDraw files in "<model>/samb/".
 
         Args:
-            site_bond (str or list): (list of) site or bond.
+            samb_figure (bool or list, optional): True for all the atomic SAMBs, and the cluster and combined SAMBs of the
+                sites and of the bonds with neighbor < qtdraw/max_neighbor, or list of SAMB tags (x: atomic, y: cluster,
+                z: combined), e.g. ["x1", "y2", "z3"].
+            verbose (bool, optional): verbose ?
 
-        :meta private:
-        """
-
-        def draw(qtdraw):
-            qtdraw.clear_data()
-            qtdraw.set_model(name)
-            qtdraw.set_crystal(self["crystal"])
-            qtdraw.set_unit_cell(self["cell_info"]["cell"])
-            if self.group.is_point_group:
-                qtdraw.set_cell("off")
-            else:
-                qtdraw.set_cell("single")
-
-            for sb in site_bond:
-                self.plot_site_bond(qtdraw, sb)
-
-        if check_qtdraw() and self["qtdraw_prop"]["create"]:
-            from qtdraw import create_qtdraw_file
-
-            if isinstance(site_bond, str):
-                site_bond = [site_bond]
-
-            name = self["model"] + "_" + "-".join(site_bond) + "_def"
-            create_qtdraw_file(filename=f"{name}.qtdw", callback=draw)
-
-    # ==================================================
-    def save_samb_qtdraw(self, verbose=None):
-        """
-        Save SAMB QtDraw file.
+        Notes:
+            - The file of each SAMB is "<model>_<tag>.qtdw".
+            - The polar (Q, T) and the axial (G, M) parts of the atomic SAMB are drawn separately: lobes colored by
+              sign for polar parts, and translucent lobes with axial-vector arrows for axial parts (see
+              util_samb_figure). A cluster SAMB is drawn as a combined SAMB with the atomic SAMB Q0.
         """
         if verbose is None:
             verbose = self.verbose
+        if samb_figure is False:
+            return
+        tags = select_samb_figure(self, samb_figure)  # check before the other conditions.
         if not check_qtdraw():
             logger.warning("QtDraw not found; skipping SAMB .qtdw output.")
             return
@@ -255,24 +217,14 @@ class MaterialModel(BinaryManager):
             logger.warning("'qtdraw/create' of the model is False; skipping SAMB .qtdw output.")
             return
 
-        site_bond = [
-            s for s in self["wyckoff"].keys() if s.count(";") == 0 or int(s.split("_")[1]) < self["qtdraw_prop"]["max_neighbor"]
-        ]
-        site = [s for s in site_bond if s.count(";") == 0]
-        bond = [s for s in site_bond if s.count(";") > 0]
-
         cwd = os.getcwd()
         path = self.get_cwd()
         os.makedirs(os.path.join(path, "samb"), exist_ok=True)
         os.chdir(os.path.join(path, "samb"))
 
         try:
-            self.save_atomic_samb()
-            self.save_site_bond(site)
-            self.save_cluster_samb(site)
-            for b in bond:
-                self.save_site_bond(b)
-                self.save_cluster_samb(b)
+            for tag in tags:
+                self.save_samb_figure(tag)
         finally:
             os.chdir(cwd)
 

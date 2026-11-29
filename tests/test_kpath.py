@@ -286,7 +286,7 @@ def test_triclinic_cell_point_group(tmp_path, group):
 
 # ==================================================
 def test_qtdraw_unit_cell(tmp_path, monkeypatch):
-    # QtDraw files of site/bond clusters and cluster SAMBs have the unit cell of the model.
+    # QtDraw files of cluster and combined SAMBs have the unit cell of the model.
     calls = []
 
     class Recorder:
@@ -304,9 +304,9 @@ def test_qtdraw_unit_cell(tmp_path, monkeypatch):
     mm = MaterialModel(topdir=str(tmp_path))
     mm.load("tri")
     mm["qtdraw_prop"]["create"] = True
-    for save in [mm.save_site_bond, mm.save_cluster_samb]:
+    for tag in ["y1", "z1"]:
         calls.clear()
-        save("X")
+        mm.save_samb_figure(tag)
         methods = [m for m, _ in calls]
         assert ("set_unit_cell", (cell,)) in calls
         assert methods.index("set_unit_cell") < min(i for i, m in enumerate(methods) if m.startswith("add_"))

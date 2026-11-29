@@ -1,0 +1,170 @@
+# SPDX-License-Identifier: MPL-2.0
+# Copyright (C) 2021- The MultiPie developers
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+"""
+Tests for SAMB figures (samb_figure), with a recording stand-in of QtDraw.
+"""
+
+import os
+import sys
+import types
+
+import numpy as np
+import pytest
+import sympy as sp
+
+from multipie import MaterialModel
+from multipie.core.cmd import create_model
+from multipie.util.util_samb_figure import lobe_directions, select_samb_figure, samb_figure_type, _surface
+
+MODEL = {
+    "model": "sq",
+    "group": 123,
+    "cell": {"a": 1.0, "c": 3.0},
+    "site": {"A": ("[0,0,0]", ["s", "p"])},
+    "bond": [("A", "A", [1, 2])],
+    "pdf": {"create": False},
+    "qtdraw": {"create": False},
+}
+
+
+# ==================================================
+@pytest.fixture
+def model(tmp_path, monkeypatch):
+    """
+    Model with a recording QtDraw: files[name] = [(method, args, kwargs)].
+    """
+    files = {}
+
+    class Recorder:
+        def __init__(self, calls):
+            self.calls = calls
+
+        def __getattr__(self, method):
+            return lambda *args, **kwargs: self.calls.append((method, args, kwargs))
+
+    def create_qtdraw_file(filename, callback):
+        files[os.path.basename(filename)] = calls = []
+        callback(Recorder(calls))
+
+    qtdraw = types.ModuleType("qtdraw")
+    qtdraw.create_qtdraw_file = create_qtdraw_file
+    monkeypatch.setitem(sys.modules, "qtdraw", qtdraw)
+    monkeypatch.setattr("multipie.core.material_model.check_qtdraw", lambda: True)
+
+    create_model(dict(MODEL), topdir=str(tmp_path))
+    mm = MaterialModel(topdir=str(tmp_path))
+    mm.load("sq")
+    mm["qtdraw_prop"]["create"] = True
+    return mm, files, tmp_path
+
+
+# ==================================================
+def test_samb_figure_list(model):
+    mm, files, tmp_path = model
+    mm.save_samb_qtdraw(["x1", "y1", "z1", "z1"])
+    assert sorted(files) == ["sq_x1.qtdw", "sq_y1.qtdw", "sq_z1.qtdw"]
+    assert sorted(os.listdir(tmp_path / "sq" / "samb")) == []  # files are written by QtDraw (recorded here).
+    for calls in files.values():
+        assert not any(m in ("add_text2d",) for m, _, _ in calls)
+
+
+# ==================================================
+def test_samb_figure_true(model):
+    mm, files, _ = model
+    mm.save_samb_qtdraw(True)
+    names = {f[3:-5] for f in files}  # sq_<tag>.qtdw.
+    assert {t for t in names if t[0] == "x"} == set(mm["atomic_id"])
+    assert {t for t in names if t[0] == "z"} == set(mm["combined_id"])  # neighbors 1, 2 < max_neighbor.
+    assert not any(f.endswith("_def.qtdw") for f in files)
+    wps = {mm["wyckoff"][sb] for sb in mm["wyckoff"]}
+    assert {t for t in names if t[0] == "y"} == {yn for yn, (wp, _, _) in mm["cluster_id"].items() if wp in wps}
+
+
+# ==================================================
+def test_samb_figure_false(model):
+    mm, files, tmp_path = model
+    mm.save_samb_qtdraw(False)
+    assert files == {}
+    assert not os.path.exists(tmp_path / "sq" / "samb")
+
+
+# ==================================================
+@pytest.mark.parametrize("bad", ["z1", ["q1"], ["z"], ["z100000"], [1]])
+def test_samb_figure_invalid(model, bad):
+    mm, files, tmp_path = model
+    with pytest.raises(ValueError):
+        mm.save_samb_qtdraw(bad)
+    assert not os.path.exists(tmp_path / "sq" / "samb")
+
+
+# ==================================================
+def test_cluster_samb_drawn_as_q0(model):
+    # a cluster SAMB is drawn as a combined SAMB with the atomic Q0: polar (BrBG) spheres only.
+    mm, files, _ = model
+    tags = list(mm["cluster_id"])
+    mm.save_samb_qtdraw(tags)
+    for tag in tags:
+        orbitals = [kw for m, _, kw in files[f"sq_{tag}.qtdw"] if m == "add_orbital"]
+        assert orbitals and all(kw["color"] == "BrBG" for kw in orbitals)
+        assert all(sp.sympify(kw["shape"]).is_constant() for kw in orbitals)
+
+
+# ==================================================
+def test_axial_atomic_samb_arrows(model):
+    # an axial atomic SAMB (G or M) has translucent lobes and arrows; a polar one has colored lobes only.
+    mm, files, _ = model
+    tags = {X: next((t for t, (_, key, _) in mm["atomic_id"].items() if key[0] == X), None) for X in "QGTM"}
+    mm.save_samb_qtdraw([t for t in tags.values() if t is not None])
+    for X, tag in tags.items():
+        if tag is None:
+            continue
+        methods = [m for m, _, _ in files[f"sq_{tag}.qtdw"]]
+        assert ("add_vector" in methods) == (X in "GM")
+
+
+# ==================================================
+def test_samb_figure_type():
+    assert [samb_figure_type(t) for t in ["x1", "y20", "z300"]] == ["atomic", "cluster", "combined"]
+    for bad in ["w1", "z", "zz1", 3]:
+        with pytest.raises(ValueError):
+            samb_figure_type(bad)
+
+
+# ==================================================
+def test_lobe_directions():
+    # dipole z: two tips, +z (f > 0) and -z (f < 0); constant: six directions with the same sign.
+    tips = lobe_directions(sp.Symbol("z", real=True))
+    assert len(tips) == 2
+    assert all(np.allclose(np.abs(d), [0, 0, 1], atol=0.05) and np.sign(f) == np.sign(d[2]) for d, f in tips)
+    tips = lobe_directions(sp.S(-1))
+    assert len(tips) == 6 and all(f == -1 for _, f in tips)
+
+
+# ==================================================
+def test_surface_one_sign():
+    # a lobe of one sign is colored uniformly (QtDraw does not use a symmetric range for it).
+    x, z = sp.symbols("x z", real=True)
+    assert _surface(z) == "z"
+    assert _surface(1 + z / 2) == "1"
+    assert _surface(-(1 + z / 2)) == "-1"
+    assert _surface(z, reverse=True) == "-z"
+
+
+# ==================================================
+def test_samb_figure_true_max_neighbor(model):
+    # with max_neighbor = 2, the SAMBs of the 2nd-neighbor bonds are not drawn.
+    mm, files, _ = model
+    mm["qtdraw_prop"]["max_neighbor"] = 2
+    tags = select_samb_figure(mm, True)
+    wp2 = {w for sb, w in mm["wyckoff"].items() if ";" in sb and int(sb.split("_")[1]) == 2}
+    wp1 = {w for sb, w in mm["wyckoff"].items() if ";" not in sb or int(sb.split("_")[1]) == 1}
+    y2 = {yn for yn, (wp, _, _) in mm["cluster_id"].items() if wp in wp2 - wp1}
+    z2 = {zn for zn, (_, u, _, _) in mm["combined_id"].items() if u.neighbor == 2}
+    assert y2 and z2
+    assert not (set(tags) & (y2 | z2))
+    assert {t for t in tags if t[0] == "z"} == set(mm["combined_id"]) - z2
