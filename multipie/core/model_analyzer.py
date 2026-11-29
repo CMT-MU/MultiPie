@@ -1043,7 +1043,7 @@ class ModelAnalyzer(dict):
 
         # create SAMB qtdraw.
         if self.samb["samb_figure"] is not False:
-            self.model.save_samb_qtdraw(self.samb["samb_figure"])
+            self.model.save_samb_qtdraw(self.samb["samb_figure"], self.samb["samb_figure_png"])
 
         parameter = self.samb["parameter"]
         if isinstance(parameter, str):  # when parameter is str, read z file.

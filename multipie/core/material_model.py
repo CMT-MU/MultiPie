@@ -53,7 +53,7 @@ from multipie.util import util_coset
 from multipie.core.default_model import default_model
 from multipie.util.util import check_dict_keys
 from multipie.util.util_plot import plot_site, plot_bond, plot_site_samb, plot_bond_samb, plot_harmonics
-from multipie.util.util_samb_figure import draw_samb_figure, select_samb_figure
+from multipie.util.util_samb_figure import draw_samb_figure, select_samb_figure, save_samb_png
 
 logger = logging.getLogger(__name__)
 
@@ -173,12 +173,13 @@ class MaterialModel(BinaryManager):
                 print(f"save PDF to '{path}/{filename}.pdf'.")
 
     # ==================================================
-    def save_samb_figure(self, tag):
+    def save_samb_figure(self, tag, png=False):
         """
-        Save QtDraw file of an atomic (x), cluster (y) or combined (z) SAMB, "<model>_<tag>.qtdw".
+        Save QtDraw file of an atomic (x), cluster (y) or combined (z) SAMB, "<model>_<tag>.qtdw" (and ".png").
 
         Args:
             tag (str): SAMB tag, e.g. "x1", "y2", "z3".
+            png (bool, optional): save also PNG ?
 
         :meta private:
         """
@@ -186,10 +187,20 @@ class MaterialModel(BinaryManager):
             from qtdraw import create_qtdraw_file
 
             name = self["model"] + "_" + tag
-            create_qtdraw_file(filename=f"{name}.qtdw", callback=lambda qtdraw: draw_samb_figure(qtdraw, self, tag))
+            png_file = os.path.abspath(f"{name}.png")
+
+            def draw(qtdraw):
+                draw_samb_figure(qtdraw, self, tag)
+                if png:
+                    try:
+                        save_samb_png(qtdraw, png_file, self["qtdraw_prop"]["view"])
+                    except Exception as e:  # e.g. no OpenGL for off-screen rendering.
+                        logger.warning(f"skip PNG of {tag}: {e}")
+
+            create_qtdraw_file(filename=f"{name}.qtdw", callback=draw)
 
     # ==================================================
-    def save_samb_qtdraw(self, samb_figure=True, verbose=None):
+    def save_samb_qtdraw(self, samb_figure=True, png=False, verbose=None):
         """
         Save SAMB QtDraw files in "<model>/samb/".
 
@@ -197,6 +208,7 @@ class MaterialModel(BinaryManager):
             samb_figure (bool or list, optional): True for all the atomic SAMBs, and the cluster and combined SAMBs of the
                 sites and of the bonds with neighbor < qtdraw/max_neighbor, or list of SAMB tags (x: atomic, y: cluster,
                 z: combined), e.g. ["x1", "y2", "z3"].
+            png (bool, optional): save also PNG files "<model>_<tag>.png" ?
             verbose (bool, optional): verbose ?
 
         Notes:
@@ -224,7 +236,7 @@ class MaterialModel(BinaryManager):
 
         try:
             for tag in tags:
-                self.save_samb_figure(tag)
+                self.save_samb_figure(tag, png)
         finally:
             os.chdir(cwd)
 

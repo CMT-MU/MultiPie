@@ -484,3 +484,65 @@ def draw_samb_figure(qtdraw, mm, tag, size=None, axial_style="arrow"):
                     cartesian=False,
                     name=tag,
                 )
+
+
+# ==================================================
+def _fix_orbital_normals(actor):
+    """
+    Orbital meshes of QtDraw keep the radial normals of the unit sphere, which shade a lobe facing downward dark with
+    smooth shading: give the mapper a copy with the normals of the deformed surface (for PNG only).
+    """
+    import pyvista as pv
+
+    mapper = getattr(actor, "mapper", None)
+    if mapper is None:
+        return
+    alg = mapper.GetInputAlgorithm()
+    data = alg.GetOutputDataObject(0) if alg is not None else mapper.GetInput()
+    if data is None:
+        return
+    m = pv.wrap(data)
+    if not isinstance(m, pv.PolyData) or "surface" not in m.array_names or "Normals" not in m.array_names:
+        return
+    m = m.copy()
+    del m.point_data["Normals"]
+    m = m.compute_normals(cell_normals=False, split_vertices=False, consistent_normals=True)
+    nm = np.asarray(m.point_data["Normals"])
+    if np.mean(np.sum(nm * (m.points - m.points.mean(axis=0)), axis=1)) < 0:
+        m.point_data["Normals"] = -nm
+    m.set_active_scalars("surface")
+    mapper.SetInputData(m)
+
+
+# ==================================================
+def save_samb_png(qtdraw, filename, view=None, window_size=(900, 900)):
+    """
+    Save PNG of the objects of a QtDraw widget, rendered off screen with a white background.
+
+    Args:
+        qtdraw (PyVistaWidget): QtDraw widget.
+        filename (str): PNG file name.
+        view (list, optional): view indices [a1,a2,a3] (QtDraw default if None).
+        window_size (tuple, optional): image size.
+    """
+    import pyvista as pv
+
+    qtdraw.set_view(view)
+    p = pv.Plotter(off_screen=True, window_size=window_size)
+    try:
+        p.set_background("white")
+        p.enable_anti_aliasing()
+        p.enable_lightkit()
+        p.add_light(pv.Light(light_type="headlight", intensity=0.45))
+        for n, a in qtdraw.renderer.actors.items():
+            _fix_orbital_normals(a)
+            if hasattr(a, "prop") and hasattr(a.prop, "ambient"):
+                a.prop.ambient = 0.3
+                a.prop.diffuse = 0.75
+            p.add_actor(a, name=n, reset_camera=False)
+        p.camera_position = qtdraw.camera_position
+        p.camera.parallel_projection = True
+        p.reset_camera()
+        p.screenshot(filename)
+    finally:
+        p.close()

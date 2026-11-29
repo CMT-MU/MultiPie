@@ -168,3 +168,30 @@ def test_samb_figure_true_max_neighbor(model):
     assert y2 and z2
     assert not (set(tags) & (y2 | z2))
     assert {t for t in tags if t[0] == "z"} == set(mm["combined_id"]) - z2
+
+
+# ==================================================
+def test_samb_figure_png(model, monkeypatch):
+    # PNG files are saved only with png=True, with the name of the QtDraw file.
+    mm, files, tmp_path = model
+    saved = []
+    monkeypatch.setattr("multipie.core.material_model.save_samb_png", lambda qtdraw, filename, view: saved.append(filename))
+    mm.save_samb_qtdraw(["x1", "z1"])
+    assert saved == []
+    mm.save_samb_qtdraw(["x1", "z1"], png=True)
+    assert [os.path.basename(f) for f in saved] == ["sq_x1.png", "sq_z1.png"]
+    assert all(os.path.dirname(f) == str(tmp_path / "sq" / "samb") for f in saved)
+
+
+# ==================================================
+def test_samb_figure_png_failure(model, monkeypatch, caplog):
+    # a failure of the off-screen rendering skips the PNG with a warning.
+    mm, files, _ = model
+
+    def fail(*args):
+        raise RuntimeError("no OpenGL")
+
+    monkeypatch.setattr("multipie.core.material_model.save_samb_png", fail)
+    mm.save_samb_qtdraw(["x1"], png=True)
+    assert "sq_x1.qtdw" in files
+    assert "skip PNG of x1: no OpenGL" in caplog.text
