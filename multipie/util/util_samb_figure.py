@@ -15,11 +15,11 @@ atomic SAMB:
     f_X(r) = sum_{terms with atomic type X} c * Y_cluster[i] * O_atomic(r).
 
 A cluster SAMB is drawn as a combined SAMB whose atomic SAMB is Q0 (O_atomic = 1), except an antisymmetric (T, M) bond
-cluster, which is drawn as arrows along the bonds (the flow given by Im(Y), like a bond current). The harmonics of Q_l and G_l (T_l
-and M_l) are the same polynomial, so that each type is drawn in its own way:
+cluster, which is drawn as arrows along the bonds (the flow given by Im(Y), like a bond current). The harmonics of
+Q_l and G_l (T_l and M_l) are the same polynomial, so that each type is drawn in its own way:
 
-    Q (polar, time-even): lobes |f| colored by sign (BrBG, teal + / brown -).
-    T (polar, time-odd): lobes |f| colored by sign (coolwarm, red + / blue -).
+    Q (polar, time-even): lobes abs(f) colored by sign (BrBG, teal + / brown -).
+    T (polar, time-odd): lobes abs(f) colored by sign (coolwarm, red + / blue -).
     G (axial, time-even): translucent lobes with axial-vector arrows inside (forestgreen).
     M (axial, time-odd): translucent lobes with axial-vector arrows inside (dodgerblue).
 
@@ -29,7 +29,8 @@ r_hat O_lm with an axial vector has the parity (-1)^(l+1) of G_l. For a constant
 directions +-x, +-y, +-z (a hedgehog). For an antisymmetric (T/M) bond cluster, Im(Y) refers to the bond direction:
 the object at the bond center is (atomic part) x T, the T being the flow along the bond, shown by a red arrow along the
 bond direction (tail to head) with the sign in the lobes. When the atomic part is Q0 (a constant), the sign and the
-magnitude go to the arrow and no lobe is drawn, as for a cluster SAMB. Magnitudes are normalized by the max. |f| of all centers and types.
+magnitude go to the arrow and no lobe is drawn, as for a cluster SAMB. Magnitudes are normalized by the max. abs(f) of
+all centers and types.
 """
 
 import numpy as np
@@ -56,8 +57,8 @@ ONE_SIGN_COLOR = {  # X: (positive, negative), color of a polar lobe of one sign
     "T": ("darksalmon", "cornflowerblue"),
 }
 
-SAMB_FIGURE_SIZE = 0.5  # default lobe length for the max. |f| in draw_center.
-SAMB_FIGURE_SIZE_RATIO = 0.2  # lobe length for the max. |f| / the shortest bond (cluster and combined SAMB).
+SAMB_FIGURE_SIZE = 0.5  # default lobe length for the max. abs(f) in draw_center.
+SAMB_FIGURE_SIZE_RATIO = 0.2  # lobe length for the max. abs(f) / the shortest bond (cluster and combined SAMB).
 SAMB_FIGURE_SIZE_ATOMIC = 0.8  # lobe length for an atomic SAMB at the origin.
 SAMB_FIGURE_DIGITS = 5  # significant digits of the coefficients given to QtDraw (shorter strings are parsed faster).
 
@@ -90,13 +91,13 @@ def _eval(expr, pts):
 # ==================================================
 def max_abs(expr):
     """
-    Max. of |f| on the unit sphere.
+    Max. of abs(f) on the unit sphere.
 
     Args:
         expr (sympy or str): polynomial in x, y, z.
 
     Returns:
-        - (float) -- max. |f|.
+        - (float) -- max. abs(f).
     """
     pts, _ = _sphere()
     return float(np.max(np.abs(_eval(expr, pts))))
@@ -129,11 +130,11 @@ def _polar_color(X, expr, values):
 # ==================================================
 def lobe_directions(expr, threshold=0.35, min_angle=55.0, values=None):
     """
-    Directions of the lobe tips of |f| (local maxima on the unit sphere).
+    Directions of the lobe tips of abs(f) (local maxima on the unit sphere).
 
     Args:
         expr (sympy or str): polynomial in x, y, z.
-        threshold (float, optional): keep maxima with |f| >= threshold * max|f|.
+        threshold (float, optional): keep maxima with abs(f) >= threshold * max. abs(f).
         min_angle (float, optional): minimum angle between two tips [deg].
         values (ndarray, optional): values of expr on the sphere points (computed if None).
 
@@ -196,8 +197,8 @@ def draw_center(
         qtdraw (PyVistaWidget): QtDraw widget.
         position (array-like): center (fractional).
         poly (dict): X -> polynomial (sympy or str), X = Q, G, T, M.
-        scale (float, optional): normalization (max. |f| of all centers).
-        size (float, optional): lobe length for |f| = scale.
+        scale (float, optional): normalization (max. abs(f) of all centers).
+        size (float, optional): lobe length for abs(f) = scale.
         A (ndarray, optional): unit-cell vectors as columns (cartesian = A @ fractional), for the arrows.
         axial_opacity (float, optional): opacity of the axial lobes.
         polar_opacity_mixed (float, optional): opacity of the polar lobes when axial parts exist at the same center.
@@ -434,7 +435,7 @@ def draw_structure(qtdraw, mm, site_bond=()):
 # ==================================================
 def samb_figure_size(mm):
     """
-    Lobe length for the max. |f| of cluster and combined SAMBs: SAMB_FIGURE_SIZE_RATIO times the shortest bond of the
+    Lobe length for the max. abs(f) of cluster and combined SAMBs: SAMB_FIGURE_SIZE_RATIO times the shortest bond of the
     model (0.1 times the shortest cell length without bonds).
 
     Args:
@@ -456,7 +457,7 @@ def draw_bond_flow(qtdraw, mm, site_bond, ckey, comp, name="samb"):
     Draw an antisymmetric (T, M) bond cluster SAMB as arrows along the bonds.
 
     The weight Im(Y) refers to the bond direction (tail to head): each bond has an arrow along +vector for Im(Y) > 0 and
-    along -vector for Im(Y) < 0 (the flow, like a bond current), with the length proportional to |Im(Y)|. Each arrow
+    along -vector for Im(Y) < 0 (the flow, like a bond current), with the length proportional to abs(Im(Y)). Each arrow
     is a T (an imaginary hopping), drawn in one color; the type of the cluster (T or M) is that of the whole pattern,
     e.g. circulating flows for an M-type cluster.
 
@@ -507,7 +508,7 @@ def draw_samb_figure(qtdraw, mm, tag, size=None, axial_style="arrow"):
         qtdraw (PyVistaWidget): QtDraw widget.
         mm (MaterialModel): model.
         tag (str): SAMB tag, "x1", "y2", "z3", ...
-        size (float, optional): lobe length for the max. |f| (cluster and combined SAMB), default: samb_figure_size(mm).
+        size (float, optional): lobe length for the max. abs(f) (cluster and combined SAMB), default: samb_figure_size(mm).
         axial_style (str, optional): "arrow" or "ring".
     """
     kind = samb_figure_type(tag)
