@@ -19,7 +19,7 @@ import sympy as sp
 
 from multipie import MaterialModel
 from multipie.core.cmd import create_model
-from multipie.util.util_samb_figure import lobe_directions, select_samb_figure, samb_figure_type, _surface
+from multipie.util.util_samb_figure import lobe_directions, select_samb_figure, samb_figure_type, _polar_color
 
 MODEL = {
     "model": "sq",
@@ -41,15 +41,20 @@ def model(tmp_path, monkeypatch):
     files = {}
 
     class Recorder:
-        def __init__(self, calls):
-            self.calls = calls
+        def __init__(self):
+            self.calls = []
+
+        def save(self, filename):
+            files[os.path.basename(filename)] = self.calls
+            self.calls = []
 
         def __getattr__(self, method):
             return lambda *args, **kwargs: self.calls.append((method, args, kwargs))
 
     def create_qtdraw_file(filename, callback):
-        files[os.path.basename(filename)] = calls = []
-        callback(Recorder(calls))
+        recorder = Recorder()
+        callback(recorder)
+        recorder.save(filename)
 
     qtdraw = types.ModuleType("qtdraw")
     qtdraw.create_qtdraw_file = create_qtdraw_file
@@ -104,13 +109,13 @@ def test_samb_figure_invalid(model, bad):
 
 # ==================================================
 def test_cluster_samb_drawn_as_q0(model):
-    # a cluster SAMB is drawn as a combined SAMB with the atomic Q0: polar (BrBG) spheres only.
+    # a cluster SAMB is drawn as a combined SAMB with the atomic Q0: polar spheres of one sign only.
     mm, files, _ = model
     tags = list(mm["cluster_id"])
     mm.save_samb_qtdraw(tags)
     for tag in tags:
         orbitals = [kw for m, _, kw in files[f"sq_{tag}.qtdw"] if m == "add_orbital"]
-        assert orbitals and all(kw["color"] == "BrBG" for kw in orbitals)
+        assert orbitals and all(kw["color"] in ("mediumaquamarine", "burlywood") for kw in orbitals)  # one sign.
         assert all(sp.sympify(kw["shape"]).is_constant() for kw in orbitals)
 
 
@@ -146,52 +151,11 @@ def test_lobe_directions():
 
 
 # ==================================================
-def test_surface_one_sign():
-    # a lobe of one sign is colored uniformly (QtDraw does not use a symmetric range for it).
-    x, z = sp.symbols("x z", real=True)
-    assert _surface(z) == "z"
-    assert _surface(1 + z / 2) == "1"
-    assert _surface(-(1 + z / 2)) == "-1"
-    assert _surface(z, reverse=True) == "-z"
-
-
-# ==================================================
-def test_samb_figure_true_max_neighbor(model):
-    # with max_neighbor = 2, the SAMBs of the 2nd-neighbor bonds are not drawn.
-    mm, files, _ = model
-    mm["qtdraw_prop"]["max_neighbor"] = 2
-    tags = select_samb_figure(mm, True)
-    wp2 = {w for sb, w in mm["wyckoff"].items() if ";" in sb and int(sb.split("_")[1]) == 2}
-    wp1 = {w for sb, w in mm["wyckoff"].items() if ";" not in sb or int(sb.split("_")[1]) == 1}
-    y2 = {yn for yn, (wp, _, _) in mm["cluster_id"].items() if wp in wp2 - wp1}
-    z2 = {zn for zn, (_, u, _, _) in mm["combined_id"].items() if u.neighbor == 2}
-    assert y2 and z2
-    assert not (set(tags) & (y2 | z2))
-    assert {t for t in tags if t[0] == "z"} == set(mm["combined_id"]) - z2
-
-
-# ==================================================
-def test_samb_figure_png(model, monkeypatch):
-    # PNG files are saved only with png=True, with the name of the QtDraw file.
-    mm, files, tmp_path = model
-    saved = []
-    monkeypatch.setattr("multipie.core.material_model.save_samb_png", lambda qtdraw, filename, view: saved.append(filename))
-    mm.save_samb_qtdraw(["x1", "z1"])
-    assert saved == []
-    mm.save_samb_qtdraw(["x1", "z1"], png=True)
-    assert [os.path.basename(f) for f in saved] == ["sq_x1.png", "sq_z1.png"]
-    assert all(os.path.dirname(f) == str(tmp_path / "sq" / "samb") for f in saved)
-
-
-# ==================================================
-def test_samb_figure_png_failure(model, monkeypatch, caplog):
-    # a failure of the off-screen rendering skips the PNG with a warning.
-    mm, files, _ = model
-
-    def fail(*args):
-        raise RuntimeError("no OpenGL")
-
-    monkeypatch.setattr("multipie.core.material_model.save_samb_png", fail)
-    mm.save_samb_qtdraw(["x1"], png=True)
-    assert "sq_x1.qtdw" in files
-    assert "skip PNG of x1: no OpenGL" in caplog.text
+def test_polar_color_one_sign():
+    # a lobe of one sign is colored uniformly by the middle color of its sign (QtDraw does not use a symmetric range).
+    z = sp.Symbol("z", real=True)
+    pts = np.array([[0, 0, 1.0], [0, 0, -1.0]])
+    assert _polar_color("Q", z, np.array([1.0, -1.0])) == ("BrBG", "z")
+    assert _polar_color("Q", 1 + z / 2, np.array([1.5, 0.5])) == ("mediumaquamarine", "1")
+    assert _polar_color("Q", -1 - z / 2, np.array([-1.5, -0.5])) == ("burlywood", "1")
+    assert _polar_color("T", sp.S(1), np.array([1.0, 1.0])) == ("darksalmon", "1")

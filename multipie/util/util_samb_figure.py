@@ -45,10 +45,15 @@ TYPE_INFO = {
 }
 ARROW_COLOR = {"G": "forestgreen", "M": "dodgerblue"}
 REVERSE_CMAP = set()  # types whose colormap is reversed (surface = -f).
+ONE_SIGN_COLOR = {  # X: (positive, negative), color of a polar lobe of one sign (middle of the colormap).
+    "Q": ("mediumaquamarine", "burlywood"),
+    "T": ("darksalmon", "cornflowerblue"),
+}
 
 SAMB_FIGURE_SIZE = 0.5  # default lobe length for the max. |f| in draw_center.
 SAMB_FIGURE_SIZE_RATIO = 0.2  # lobe length for the max. |f| / the shortest bond (cluster and combined SAMB).
 SAMB_FIGURE_SIZE_ATOMIC = 0.8  # lobe length for an atomic SAMB at the origin.
+SAMB_FIGURE_DIGITS = 5  # significant digits of the coefficients given to QtDraw (shorter strings are parsed faster).
 
 _SPHERE = None
 _SPHERE_DOT = None
@@ -70,7 +75,7 @@ def _sphere():
 # ==================================================
 def _eval(expr, pts):
     expr = sp.sympify(expr)
-    if expr.is_constant():
+    if not expr.free_symbols:  # not is_constant(), which calls simplify.
         return np.full(len(pts), float(expr))
     f = sp.lambdify((x_, y_, z_), expr, "numpy")
     return np.asarray(f(pts[:, 0], pts[:, 1], pts[:, 2]), dtype=float) * np.ones(len(pts))
@@ -92,23 +97,31 @@ def max_abs(expr):
 
 
 # ==================================================
-def _surface(expr, reverse=False):
+def _polar_color(X, expr, values):
     """
-    Polynomial for the color of a polar lobe.
+    Color and surface polynomial of a polar lobe.
 
     QtDraw maps the color range to [-v, v] only when the values have both signs ([0, v] or [-v, 0] otherwise), so that
-    a lobe of one sign is colored uniformly by the end of its sign.
+    a lobe of one sign (e.g. a constant) is colored uniformly by ONE_SIGN_COLOR, the middle color of its sign.
+
+    Args:
+        X (str): type, "Q" or "T".
+        expr (sympy): polynomial.
+        values (ndarray): values on the sphere points.
+
+    Returns:
+        - (str) -- color or colormap.
+        - (str) -- surface polynomial.
     """
-    pts, _ = _sphere()
-    v = _eval(expr, pts)
-    sgn = -1 if reverse else 1
-    if v.min() < -1e-12 and v.max() > 1e-12:
-        return str(sgn * expr)
-    return str(sgn * (1 if v.max() > 1e-12 else -1))
+    sgn = -1 if X in REVERSE_CMAP else 1
+    if values.min() < -1e-12 and values.max() > 1e-12:
+        return TYPE_INFO[X][3], str(sgn * expr)
+    positive = (values.max() > 1e-12) == (sgn > 0)
+    return ONE_SIGN_COLOR[X][0 if positive else 1], "1"
 
 
 # ==================================================
-def lobe_directions(expr, threshold=0.35, min_angle=55.0):
+def lobe_directions(expr, threshold=0.35, min_angle=55.0, values=None):
     """
     Directions of the lobe tips of |f| (local maxima on the unit sphere).
 
@@ -116,12 +129,13 @@ def lobe_directions(expr, threshold=0.35, min_angle=55.0):
         expr (sympy or str): polynomial in x, y, z.
         threshold (float, optional): keep maxima with |f| >= threshold * max|f|.
         min_angle (float, optional): minimum angle between two tips [deg].
+        values (ndarray, optional): values of expr on the sphere points (computed if None).
 
     Returns:
         - (list) -- [(direction ndarray, f value)].
     """
     pts, dots = _sphere()
-    v = _eval(expr, pts)
+    v = _eval(expr, pts) if values is None else values
     a = np.abs(v)
     amax = a.max()
     if amax < 1e-12:
@@ -189,26 +203,28 @@ def draw_center(
         arrow_width = 0.06 * size
     pos = np.asarray(position, dtype=float)
     A = np.eye(3) if A is None else np.asarray(A, dtype=float)[0:3, 0:3]
+    pts, _ = _sphere()
     poly = {X: sp.sympify(poly.get(X, 0)) for X in "QGTM"}
-    poly = {X: e for X, e in poly.items() if e != 0 and max_abs(e) > 1e-8 * scale}
+    values = {X: _eval(e, pts) / scale for X, e in poly.items() if e != 0}
+    poly = {X: poly[X] for X, v in values.items() if np.abs(v).max() > 1e-8}
     has_axial = any(X in poly for X in "GM")
 
     for X in ["Q", "T", "G", "M"]:
         if X not in poly:
             continue
         kind, cp, cn, cmap = TYPE_INFO[X]
-        e = sp.N(poly[X] / scale, 10)
+        e = sp.N(poly[X] / scale, SAMB_FIGURE_DIGITS)
         if kind == "polar":
-            surf = _surface(e, X in REVERSE_CMAP)
+            color, surf = _polar_color(X, e, values[X])
             op = polar_opacity_mixed if has_axial else 1.0
-            qtdraw.add_orbital(shape=str(e), surface=surf, size=-size, color=cmap, opacity=op, position=pos.tolist(), name=name)
+            qtdraw.add_orbital(shape=str(e), surface=surf, size=-size, color=color, opacity=op, position=pos.tolist(), name=name)
             continue
 
         s_ax = 1.05 * size
         qtdraw.add_orbital(
             shape=str(e), surface="1", size=-s_ax, color="silver", opacity=axial_opacity, position=pos.tolist(), name=name
         )
-        for d, fv in lobe_directions(e):
+        for d, fv in lobe_directions(e, values=values[X]):
             L = abs(fv) * s_ax
             if axial_style == "arrow":  # inside the lobe: centered at 55% of the lobe length, length 50% of it.
                 la = 0.5 * L
@@ -546,3 +562,33 @@ def save_samb_png(qtdraw, filename, view=None, window_size=(900, 900)):
         p.screenshot(filename)
     finally:
         p.close()
+
+
+# ==================================================
+_FORMAT_TEXT = None
+
+
+def fast_qtdraw_save(restore=False):
+    """
+    Skip the formatting of QtDraw files by black (a subprocess for each file) while the SAMB figures are written.
+
+    Args:
+        restore (bool, optional): restore the formatting ?
+
+    Note:
+        - the files are the same data, only without line breaks by black.
+    """
+    global _FORMAT_TEXT
+    try:
+        import qtdraw.core.pyvista_widget as pw
+    except ImportError:
+        return
+    if not hasattr(pw, "format_text"):
+        return
+    if restore:
+        if _FORMAT_TEXT is not None:
+            pw.format_text = _FORMAT_TEXT
+            _FORMAT_TEXT = None
+    elif _FORMAT_TEXT is None:
+        _FORMAT_TEXT = pw.format_text
+        pw.format_text = lambda text: text

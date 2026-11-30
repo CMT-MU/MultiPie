@@ -53,7 +53,7 @@ from multipie.util import util_coset
 from multipie.core.default_model import default_model
 from multipie.util.util import check_dict_keys
 from multipie.util.util_plot import plot_site, plot_bond, plot_site_samb, plot_bond_samb, plot_harmonics
-from multipie.util.util_samb_figure import draw_samb_figure, select_samb_figure, save_samb_png
+from multipie.util.util_samb_figure import draw_samb_figure, select_samb_figure, save_samb_png, fast_qtdraw_save
 
 logger = logging.getLogger(__name__)
 
@@ -178,26 +178,39 @@ class MaterialModel(BinaryManager):
         Save QtDraw file of an atomic (x), cluster (y) or combined (z) SAMB, "<model>_<tag>.qtdw" (and ".png").
 
         Args:
-            tag (str): SAMB tag, e.g. "x1", "y2", "z3".
+            tag (str or list): (list of) SAMB tag, e.g. "x1", "y2", "z3".
             png (bool, optional): save also PNG ?
+
+        Note:
+            - the SAMBs are drawn one after another in one off-screen widget (creating and closing a widget for each
+              file takes much longer than drawing).
 
         :meta private:
         """
         if check_qtdraw() and self["qtdraw_prop"]["create"]:
             from qtdraw import create_qtdraw_file
 
-            name = self["model"] + "_" + tag
-            png_file = os.path.abspath(f"{name}.png")
+            tags = [tag] if isinstance(tag, str) else list(tag)
+            if not tags:
+                return
+            names = [os.path.abspath(f"{self['model']}_{t}") for t in tags]
 
             def draw(qtdraw):
-                draw_samb_figure(qtdraw, self, tag)
-                if png:
-                    try:
-                        save_samb_png(qtdraw, png_file, self["qtdraw_prop"]["view"])
-                    except Exception as e:  # e.g. no OpenGL for off-screen rendering.
-                        logger.warning(f"skip PNG of {tag}: {e}")
+                fast_qtdraw_save()
+                for t, name in zip(tags, names):
+                    draw_samb_figure(qtdraw, self, t)
+                    if png:
+                        try:
+                            save_samb_png(qtdraw, f"{name}.png", self["qtdraw_prop"]["view"])
+                        except Exception as e:  # e.g. no OpenGL for off-screen rendering.
+                            logger.warning(f"skip PNG of {t}: {e}")
+                    if t != tags[-1]:
+                        qtdraw.save(f"{name}.qtdw")
 
-            create_qtdraw_file(filename=f"{name}.qtdw", callback=draw)
+            try:
+                create_qtdraw_file(filename=f"{names[-1]}.qtdw", callback=draw)  # the last one is saved here.
+            finally:
+                fast_qtdraw_save(restore=True)
 
     # ==================================================
     def save_samb_qtdraw(self, samb_figure=True, png=False, verbose=None):
@@ -235,8 +248,7 @@ class MaterialModel(BinaryManager):
         os.chdir(os.path.join(path, "samb"))
 
         try:
-            for tag in tags:
-                self.save_samb_figure(tag, png)
+            self.save_samb_figure(tags, png)
         finally:
             os.chdir(cwd)
 

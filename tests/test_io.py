@@ -112,7 +112,7 @@ def test_save_samb_qtdraw_restores_cwd(in_tmp, monkeypatch):
 
     mm["qtdraw_prop"]["create"] = True
     monkeypatch.setattr("multipie.core.material_model.check_qtdraw", lambda: True)
-    monkeypatch.setattr(mm, "save_samb_figure", fail)
+    monkeypatch.setattr(mm, "save_samb_figure", fail)  # called once for all the SAMBs.
     with pytest.raises(RuntimeError, match="failure while writing"):
         mm.save_samb_qtdraw()
 
