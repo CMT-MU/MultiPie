@@ -345,6 +345,44 @@ an earlier version of Ver.3 and the weights of its controls (see
 {ref}`Converting a model of Ver.3 before 3.2.0 <converting-a-model-before-3-2>`).
 ```
 
+(samb-figure)=
+### Figures of the SAMB
+
+With `"samb_figure"` in the control of `ModelAnalyzer` (`True`, or a list such as `["x1", "y2", "z3"]`), each SAMB is
+written to `<model>/samb/<model>_<tag>.qtdw` for QtDraw (and `.png` with `"samb_figure_png": True`; see
+[Getting started](getting_started.md)). A figure of $Z_j = \sum c\, X^{(\mathrm{a})} \otimes Y^{(\mathrm{s/b})}$ is read
+as follows.
+
+- **At each site or bond center**, the harmonics of the atomic SAMB times the weights of the cluster SAMB are summed for
+  each type of the atomic SAMB, $f_X(\hat{r}) = \sum c\, Y_i\, O^{(\mathrm{a})}(\hat{r})$ ($X$ = $Q$, $G$, $T$, $M$), and
+  drawn by its type, as $Q_l$ and $G_l$ ($T_l$ and $M_l$) have the same polynomial:
+  - polar ($Q$, $T$): lobes $|f|$ colored by the sign ($Q$: BrBG, teal + / brown -; $T$: coolwarm, red + / blue -);
+    a lobe of one sign, e.g. a constant, is colored uniformly by the middle color of its sign;
+  - axial ($G$, $M$): translucent lobes with arrows of the axial vector $\hat{r} f$ inside ($G$: green, $M$: blue),
+    outward for $f > 0$ and inward for $f < 0$. The arrows transform as axial vectors (like spins); e.g. $G_1 = z$ is
+    two arrows along $+z$, and $G_0$ is a hedgehog of six arrows.
+- **On an antisymmetric bond** (a cluster of type $T$ or $M$, an imaginary hopping), the object at the bond center is
+  (atomic part) $\otimes$ $T$: the red arrow of the $T$ (crimson) points along the bond (tail to head), and the lobes of
+  the atomic part carry the sign. Each red arrow is a $T$, a flow like a bond current; the type of the cluster is that
+  of the whole pattern, e.g. circulating flows for $M$.
+- **A cluster SAMB** $y_j$ is drawn as a combined SAMB with the atomic $Q_0$: spheres colored by the sign of the
+  weight on the sites and the symmetric bonds (a $G$- or $M$-type cluster has the axial or time-odd character in the
+  pattern of the weights), and red arrows along an antisymmetric bond, whose direction follows the sign of
+  ${\rm Im}\,Y$ and whose length is proportional to $|{\rm Im}\,Y|$. A combined SAMB with the atomic $Q_0$ on an
+  antisymmetric bond is drawn in the same way.
+- The sizes are normalized by the max. of $|f|$ of the SAMB; the max. lobe is 0.2 times the shortest bond, and the
+  max. red arrow is 0.7 times its bond.
+
+Examples of Te (spinful $p$, $P3_121$), viewed along $c$: $z_2$ ($Q_2$ on the sites), $z_8$ (atomic $G_1$ with spin times
+the radial site cluster: axial dipoles), $z_{25}$ (atomic $G$ on symmetric bonds), $z_{11}$ (atomic $M_1$ $\otimes$
+antisymmetric bonds of type $T$), $z_{33}$ (atomic $M$ $\otimes$ bonds of type $M$), and the cluster SAMB $y_{18}$ (type
+$M$: circulating flows).
+
+```{image} figures/guide/samb_figure_te.png
+:alt: SAMB figures of Te
+:width: 100%
+```
+
 (coset-model)=
 ### Coset of the model
 
