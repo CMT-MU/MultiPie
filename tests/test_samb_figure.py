@@ -243,3 +243,27 @@ def test_samb_figure_png_failure(model, monkeypatch, caplog):
     mm.save_samb_qtdraw(["x1"], png=True)
     assert "sq_x1.qtdw" in files
     assert "skip PNG of x1: no OpenGL" in caplog.text
+
+
+# ==================================================
+def test_combined_antisymmetric_bond(model, monkeypatch):
+    # antisymmetric bond in a combined SAMB: lobes of the atomic part with red arrows (T) along the bonds; with the
+    # atomic Q0 (substituted here, as the model has none), the same drawing as the cluster SAMB.
+    mm, files, _ = model
+    zn = next(z for z in mm["combined_id"] if all(c[0] in "TM" for _, _, _, c, _ in mm.Z(z)[0]))
+    mm.save_samb_qtdraw([zn])
+    calls = files[f"sq_{zn}.qtdw"]
+    arrows = [kw for m, _, kw in calls if m == "add_vector" and kw["color"] == "crimson"]
+    assert arrows and all(kw["length"] == -0.7 for kw in arrows)
+    assert [kw for m, _, kw in calls if m == "add_orbital"]
+
+    q0 = next(key for _, key, _ in mm["atomic_id"].values() if key[0] == "Q" and key[1] == 0)
+    lc, sym, s = mm.Z(zn)
+    lc_q0 = [(cg, q0, 0, ckey, ccomp) for cg, _, _, ckey, ccomp in lc]
+    monkeypatch.setattr(mm, "Z", lambda tag: (lc_q0, sym, s))
+    mm.save_samb_qtdraw([zn])
+    calls = files[f"sq_{zn}.qtdw"]
+    arrows = [kw for m, _, kw in calls if m == "add_vector"]
+    assert arrows and all(kw["color"] == "crimson" for kw in arrows)
+    assert max(-kw["length"] for kw in arrows) == pytest.approx(0.7)
+    assert not [kw for m, _, kw in calls if m == "add_orbital"]

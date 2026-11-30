@@ -26,8 +26,10 @@ and M_l) are the same polynomial, so that each type is drawn in its own way:
 An axial multipole of rank l is drawn as the axial-vector field A(r) = r_hat f(r_hat): an arrow along r_hat inside each
 lobe, outward for f > 0 and inward for f < 0, which transforms as an axial vector (like a spin). The contraction of
 r_hat O_lm with an axial vector has the parity (-1)^(l+1) of G_l. For a constant f (G_0), the arrows are put in the six
-directions +-x, +-y, +-z (a hedgehog). For an antisymmetric (T/M) bond cluster, Im(Y) refers to the bond direction,
-which is shown by a black arrow at the bond center. Magnitudes are normalized by the max. |f| of all centers and types.
+directions +-x, +-y, +-z (a hedgehog). For an antisymmetric (T/M) bond cluster, Im(Y) refers to the bond direction:
+the object at the bond center is (atomic part) x T, the T being the flow along the bond, shown by a red arrow along the
+bond direction (tail to head) with the sign in the lobes. When the atomic part is Q0 (a constant), the sign and the
+magnitude go to the arrow and no lobe is drawn, as for a cluster SAMB. Magnitudes are normalized by the max. |f| of all centers and types.
 """
 
 import numpy as np
@@ -477,15 +479,23 @@ def draw_bond_flow(qtdraw, mm, site_bond, ckey, comp, name="samb"):
             if abs(wi) < 1e-8 * wmax:
                 continue
             v = np.sign(wi) * np.asarray(b.vector, dtype=float)
-            qtdraw.add_vector(
-                position=np.asarray(b.center, dtype=float).tolist(),
-                direction=v.tolist(),
-                length=-BOND_FLOW_LENGTH * abs(wi) / wmax,
-                width=BOND_FLOW_WIDTH * dmin,
-                color=BOND_FLOW_COLOR,
-                cartesian=False,
-                name=name,
-            )
+            _flow_arrow(qtdraw, b.center, v, BOND_FLOW_LENGTH * abs(wi) / wmax, dmin, name)
+
+
+# ==================================================
+def _flow_arrow(qtdraw, center, vector, fraction, dmin, name):
+    """
+    Red arrow (a T, an imaginary hopping) at a bond center along vector, with the length fraction * |vector|.
+    """
+    qtdraw.add_vector(
+        position=np.asarray(center, dtype=float).tolist(),
+        direction=np.asarray(vector, dtype=float).tolist(),
+        length=-fraction,
+        width=BOND_FLOW_WIDTH * dmin,
+        color=BOND_FLOW_COLOR,
+        cartesian=False,
+        name=name,
+    )
 
 
 # ==================================================
@@ -535,19 +545,19 @@ def draw_samb_figure(qtdraw, mm, tag, size=None, axial_style="arrow"):
     draw_structure(qtdraw, mm, site_bond)
     data = [center_polynomials(mm, terms, sb) for sb in site_bond]
     scale = max([max_abs(e) for _, _, poly, _ in data for lst in poly.values() for e in lst] + [1e-12])
+    dmin = min([float(b.distance) for b in mm["bond"]["representative"].values()] + [np.inf])
     for centers, vectors, poly, directed in data:
         for i, c in enumerate(centers):
-            draw_center(qtdraw, c, {X: poly[X][i] for X in "QGTM"}, scale, size, A, axial_style=axial_style, name=tag)
+            p = {X: poly[X][i] for X in "QGTM"}
             if directed[i]:
-                qtdraw.add_vector(
-                    position=c.tolist(),
-                    direction=vectors[i].tolist(),
-                    length=-0.6,
-                    width=0.02,
-                    color="black",
-                    cartesian=False,
-                    name=tag,
-                )
+                # antisymmetric bond: (atomic part) x T, the T being the flow along the bond (red arrow).
+                nz = {X: e for X, e in p.items() if e != 0}
+                if list(nz) == ["Q"] and not nz["Q"].free_symbols:  # atomic Q0: the sign goes to the arrow, as y.
+                    val = float(nz["Q"]) / scale
+                    _flow_arrow(qtdraw, c, np.sign(val) * vectors[i], BOND_FLOW_LENGTH * abs(val), dmin, tag)
+                    continue
+                _flow_arrow(qtdraw, c, vectors[i], BOND_FLOW_LENGTH, dmin, tag)  # fixed direction, sign in lobes.
+            draw_center(qtdraw, c, p, scale, size, A, axial_style=axial_style, name=tag)
 
 
 # ==================================================
