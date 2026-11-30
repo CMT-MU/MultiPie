@@ -20,6 +20,7 @@
     multipie.util.util_coset
     multipie.util.util_supergroup
     multipie.util.util_samb
+    multipie.util.util_samb_figure
     multipie.util.util_tag
     multipie.util.util_trace_moment
     multipie.util.util_wannier

@@ -1042,8 +1042,8 @@ class ModelAnalyzer(dict):
                 self.write_k_multipole(k_multipole)
 
         # create SAMB qtdraw.
-        if self.samb["samb_figure"]:
-            self.model.save_samb_qtdraw()
+        if self.samb["samb_figure"] is not False:
+            self.model.save_samb_qtdraw(self.samb["samb_figure"], self.samb["samb_figure_png"])
 
         parameter = self.samb["parameter"]
         if isinstance(parameter, str):  # when parameter is str, read z file.
