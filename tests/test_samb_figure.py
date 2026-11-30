@@ -109,14 +109,33 @@ def test_samb_figure_invalid(model, bad):
 
 # ==================================================
 def test_cluster_samb_drawn_as_q0(model):
-    # a cluster SAMB is drawn as a combined SAMB with the atomic Q0: polar spheres of one sign only.
+    # a cluster SAMB is drawn as a combined SAMB with the atomic Q0 (spheres of one sign), except an antisymmetric
+    # (T, M) bond cluster, drawn as arrows along the bonds whose directions follow the sign of Im(Y).
     mm, files, _ = model
     tags = list(mm["cluster_id"])
     mm.save_samb_qtdraw(tags)
+    n_flow = 0
     for tag in tags:
-        orbitals = [kw for m, _, kw in files[f"sq_{tag}.qtdw"] if m == "add_orbital"]
-        assert orbitals and all(kw["color"] in ("mediumaquamarine", "burlywood") for kw in orbitals)  # one sign.
-        assert all(sp.sympify(kw["shape"]).is_constant() for kw in orbitals)
+        wp, ckey, comp = mm["cluster_id"][tag]
+        calls = files[f"sq_{tag}.qtdw"]
+        orbitals = [kw for m, _, kw in calls if m == "add_orbital"]
+        vectors = [kw for m, _, kw in calls if m == "add_vector"]
+        if "@" in wp and ckey[0] in "TM":
+            n_flow += 1
+            assert not orbitals and vectors
+            sb = next(s for s, w in mm["wyckoff"].items() if w == wp)
+            Y = np.array(mm["cluster_samb"][wp][ckey][0][comp]).reshape(-1)
+            w = [float(sp.im(sp.sympify(v))) for v in Y]
+            bonds = [b for b, wi in zip(mm["bond"]["cell"][sb], w) if abs(wi) > 1e-8]
+            for b, wi, kw in zip(bonds, [wi for wi in w if abs(wi) > 1e-8], vectors):
+                assert np.allclose(kw["direction"], np.sign(wi) * np.asarray(b.vector, dtype=float))
+                assert np.isclose(-kw["length"], 0.7 * abs(wi) / max(abs(x) for x in w))
+                assert kw["color"] == "crimson"  # each arrow is a T, whatever the type of the cluster.
+        else:
+            assert orbitals and all(kw["color"] in ("mediumaquamarine", "burlywood") for kw in orbitals)  # one sign.
+            assert all(sp.sympify(kw["shape"]).is_constant() for kw in orbitals)
+            assert not vectors
+    assert n_flow > 0
 
 
 # ==================================================
@@ -224,3 +243,27 @@ def test_samb_figure_png_failure(model, monkeypatch, caplog):
     mm.save_samb_qtdraw(["x1"], png=True)
     assert "sq_x1.qtdw" in files
     assert "skip PNG of x1: no OpenGL" in caplog.text
+
+
+# ==================================================
+def test_combined_antisymmetric_bond(model, monkeypatch):
+    # antisymmetric bond in a combined SAMB: lobes of the atomic part with red arrows (T) along the bonds; with the
+    # atomic Q0 (substituted here, as the model has none), the same drawing as the cluster SAMB.
+    mm, files, _ = model
+    zn = next(z for z in mm["combined_id"] if all(c[0] in "TM" for _, _, _, c, _ in mm.Z(z)[0]))
+    mm.save_samb_qtdraw([zn])
+    calls = files[f"sq_{zn}.qtdw"]
+    arrows = [kw for m, _, kw in calls if m == "add_vector" and kw["color"] == "crimson"]
+    assert arrows and all(kw["length"] == -0.7 for kw in arrows)
+    assert [kw for m, _, kw in calls if m == "add_orbital"]
+
+    q0 = next(key for _, key, _ in mm["atomic_id"].values() if key[0] == "Q" and key[1] == 0)
+    lc, sym, s = mm.Z(zn)
+    lc_q0 = [(cg, q0, 0, ckey, ccomp) for cg, _, _, ckey, ccomp in lc]
+    monkeypatch.setattr(mm, "Z", lambda tag: (lc_q0, sym, s))
+    mm.save_samb_qtdraw([zn])
+    calls = files[f"sq_{zn}.qtdw"]
+    arrows = [kw for m, _, kw in calls if m == "add_vector"]
+    assert arrows and all(kw["color"] == "crimson" for kw in arrows)
+    assert max(-kw["length"] for kw in arrows) == pytest.approx(0.7)
+    assert not [kw for m, _, kw in calls if m == "add_orbital"]
