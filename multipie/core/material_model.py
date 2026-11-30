@@ -13,6 +13,7 @@ This module provides material model construction.
 
 import os
 import re
+import inspect
 import logging
 import numpy as np
 import sympy as sp
@@ -53,7 +54,7 @@ from multipie.util import util_coset
 from multipie.core.default_model import default_model
 from multipie.util.util import check_dict_keys
 from multipie.util.util_plot import plot_site, plot_bond, plot_site_samb, plot_bond_samb, plot_harmonics
-from multipie.util.util_samb_figure import draw_samb_figure, select_samb_figure, save_samb_png, fast_qtdraw_save
+from multipie.util.util_samb_figure import draw_samb_figure, select_samb_figure, save_samb_png
 
 logger = logging.getLogger(__name__)
 
@@ -195,8 +196,10 @@ class MaterialModel(BinaryManager):
                 return
             names = [os.path.abspath(f"{self['model']}_{t}") for t in tags]
 
+            # QtDraw with save(formatted=...) (CMT-MU/QtDraw#307): skip the formatting of each file by black (a subprocess).
+            fmt = {"formatted": False} if "formatted" in inspect.signature(create_qtdraw_file).parameters else {}
+
             def draw(qtdraw):
-                fast_qtdraw_save()
                 for t, name in zip(tags, names):
                     draw_samb_figure(qtdraw, self, t)
                     if png:
@@ -205,12 +208,9 @@ class MaterialModel(BinaryManager):
                         except Exception as e:  # e.g. no OpenGL for off-screen rendering.
                             logger.warning(f"skip PNG of {t}: {e}")
                     if t != tags[-1]:
-                        qtdraw.save(f"{name}.qtdw")
+                        qtdraw.save(f"{name}.qtdw", **fmt)
 
-            try:
-                create_qtdraw_file(filename=f"{names[-1]}.qtdw", callback=draw)  # the last one is saved here.
-            finally:
-                fast_qtdraw_save(restore=True)
+            create_qtdraw_file(filename=f"{names[-1]}.qtdw", callback=draw, **fmt)  # the last one is saved here.
 
     # ==================================================
     def save_samb_qtdraw(self, samb_figure=True, png=False, verbose=None):

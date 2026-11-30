@@ -562,33 +562,3 @@ def save_samb_png(qtdraw, filename, view=None, window_size=(900, 900)):
         p.screenshot(filename)
     finally:
         p.close()
-
-
-# ==================================================
-_FORMAT_TEXT = None
-
-
-def fast_qtdraw_save(restore=False):
-    """
-    Skip the formatting of QtDraw files by black (a subprocess for each file) while the SAMB figures are written.
-
-    Args:
-        restore (bool, optional): restore the formatting ?
-
-    Note:
-        - the files are the same data, only without line breaks by black.
-    """
-    global _FORMAT_TEXT
-    try:
-        import qtdraw.core.pyvista_widget as pw
-    except ImportError:
-        return
-    if not hasattr(pw, "format_text"):
-        return
-    if restore:
-        if _FORMAT_TEXT is not None:
-            pw.format_text = _FORMAT_TEXT
-            _FORMAT_TEXT = None
-    elif _FORMAT_TEXT is None:
-        _FORMAT_TEXT = pw.format_text
-        pw.format_text = lambda text: text

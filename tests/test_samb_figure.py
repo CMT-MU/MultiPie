@@ -159,3 +159,68 @@ def test_polar_color_one_sign():
     assert _polar_color("Q", 1 + z / 2, np.array([1.5, 0.5])) == ("mediumaquamarine", "1")
     assert _polar_color("Q", -1 - z / 2, np.array([-1.5, -0.5])) == ("burlywood", "1")
     assert _polar_color("T", sp.S(1), np.array([1.0, 1.0])) == ("darksalmon", "1")
+
+
+# ==================================================
+def test_samb_figure_unformatted(model, monkeypatch):
+    # with a QtDraw that has "formatted" (CMT-MU/QtDraw#307), all the files are saved without formatting.
+    mm, files, _ = model
+    flags = []
+
+    class Recorder:
+        def save(self, filename, formatted=True):
+            flags.append((os.path.basename(filename), formatted))
+
+        def __getattr__(self, method):
+            return lambda *args, **kwargs: None
+
+    def create_qtdraw_file(filename, callback, formatted=True):
+        recorder = Recorder()
+        callback(recorder)
+        recorder.save(filename, formatted)
+
+    monkeypatch.setattr(sys.modules["qtdraw"], "create_qtdraw_file", create_qtdraw_file)
+    mm.save_samb_qtdraw(["y1", "z1", "z2"])
+    assert flags == [("sq_y1.qtdw", False), ("sq_z1.qtdw", False), ("sq_z2.qtdw", False)]
+
+
+# ==================================================
+def test_samb_figure_true_max_neighbor(model):
+    # with max_neighbor = 2, the SAMBs of the 2nd-neighbor bonds are not drawn.
+    mm, files, _ = model
+    mm["qtdraw_prop"]["max_neighbor"] = 2
+    tags = select_samb_figure(mm, True)
+    wp2 = {w for sb, w in mm["wyckoff"].items() if ";" in sb and int(sb.split("_")[1]) == 2}
+    wp1 = {w for sb, w in mm["wyckoff"].items() if ";" not in sb or int(sb.split("_")[1]) == 1}
+    y2 = {yn for yn, (wp, _, _) in mm["cluster_id"].items() if wp in wp2 - wp1}
+    z2 = {zn for zn, (_, u, _, _) in mm["combined_id"].items() if u.neighbor == 2}
+    assert y2 and z2
+    assert not (set(tags) & (y2 | z2))
+    assert {t for t in tags if t[0] == "z"} == set(mm["combined_id"]) - z2
+
+
+# ==================================================
+def test_samb_figure_png(model, monkeypatch):
+    # PNG files are saved only with png=True, with the name of the QtDraw file.
+    mm, files, tmp_path = model
+    saved = []
+    monkeypatch.setattr("multipie.core.material_model.save_samb_png", lambda qtdraw, filename, view: saved.append(filename))
+    mm.save_samb_qtdraw(["x1", "z1"])
+    assert saved == []
+    mm.save_samb_qtdraw(["x1", "z1"], png=True)
+    assert [os.path.basename(f) for f in saved] == ["sq_x1.png", "sq_z1.png"]
+    assert all(os.path.dirname(f) == str(tmp_path / "sq" / "samb") for f in saved)
+
+
+# ==================================================
+def test_samb_figure_png_failure(model, monkeypatch, caplog):
+    # a failure of the off-screen rendering skips the PNG with a warning.
+    mm, files, _ = model
+
+    def fail(*args):
+        raise RuntimeError("no OpenGL")
+
+    monkeypatch.setattr("multipie.core.material_model.save_samb_png", fail)
+    mm.save_samb_qtdraw(["x1"], png=True)
+    assert "sq_x1.qtdw" in files
+    assert "skip PNG of x1: no OpenGL" in caplog.text
