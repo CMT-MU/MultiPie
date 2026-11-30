@@ -163,7 +163,7 @@ def test_polar_color_one_sign():
 
 # ==================================================
 def test_samb_figure_unformatted(model, monkeypatch):
-    # with a QtDraw that has "formatted" (CMT-MU/QtDraw#307), all the files are saved without formatting.
+    # with QtDraw 3.4.2 or later ("formatted"), all the files are saved without formatting.
     mm, files, _ = model
     flags = []
 

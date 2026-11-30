@@ -196,7 +196,7 @@ class MaterialModel(BinaryManager):
                 return
             names = [os.path.abspath(f"{self['model']}_{t}") for t in tags]
 
-            # QtDraw with save(formatted=...) (CMT-MU/QtDraw#307): skip the formatting of each file by black (a subprocess).
+            # QtDraw 3.4.2 or later: skip the formatting of each file by black (a subprocess).
             fmt = {"formatted": False} if "formatted" in inspect.signature(create_qtdraw_file).parameters else {}
 
             def draw(qtdraw):
