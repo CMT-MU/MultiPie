@@ -14,7 +14,8 @@ atomic SAMB:
 
     f_X(r) = sum_{terms with atomic type X} c * Y_cluster[i] * O_atomic(r).
 
-A cluster SAMB is drawn as a combined SAMB whose atomic SAMB is Q0 (O_atomic = 1). The harmonics of Q_l and G_l (T_l
+A cluster SAMB is drawn as a combined SAMB whose atomic SAMB is Q0 (O_atomic = 1), except an antisymmetric (T, M) bond
+cluster, which is drawn as arrows along the bonds (the flow given by Im(Y), like a bond current). The harmonics of Q_l and G_l (T_l
 and M_l) are the same polynomial, so that each type is drawn in its own way:
 
     Q (polar, time-even): lobes |f| colored by sign (BrBG, teal + / brown -).
@@ -44,6 +45,9 @@ TYPE_INFO = {
     "M": ("axial", "dodgerblue", "dodgerblue", None),
 }
 ARROW_COLOR = {"G": "forestgreen", "M": "dodgerblue"}
+BOND_FLOW_COLOR = "crimson"  # arrows of an antisymmetric bond cluster SAMB (y): each is a T (imaginary hopping).
+BOND_FLOW_LENGTH = 0.7  # max. arrow length / bond length.
+BOND_FLOW_WIDTH = 0.025  # arrow width / shortest bond.
 REVERSE_CMAP = set()  # types whose colormap is reversed (surface = -f).
 ONE_SIGN_COLOR = {  # X: (positive, negative), color of a polar lobe of one sign (middle of the colormap).
     "Q": ("mediumaquamarine", "burlywood"),
@@ -445,6 +449,46 @@ def samb_figure_size(mm):
 
 
 # ==================================================
+def draw_bond_flow(qtdraw, mm, site_bond, ckey, comp, name="samb"):
+    """
+    Draw an antisymmetric (T, M) bond cluster SAMB as arrows along the bonds.
+
+    The weight Im(Y) refers to the bond direction (tail to head): each bond has an arrow along +vector for Im(Y) > 0 and
+    along -vector for Im(Y) < 0 (the flow, like a bond current), with the length proportional to |Im(Y)|. Each arrow
+    is a T (an imaginary hopping), drawn in one color; the type of the cluster (T or M) is that of the whole pattern,
+    e.g. circulating flows for an M-type cluster.
+
+    Args:
+        qtdraw (PyVistaWidget): QtDraw widget.
+        mm (MaterialModel): model.
+        site_bond (list): bonds of the cluster.
+        ckey (tuple): cluster SAMB key.
+        comp (int): component.
+        name (str, optional): group name.
+    """
+    wp = mm["wyckoff"][site_bond[0]]
+    Y = np.array(mm["cluster_samb"][wp][ckey][0][comp]).reshape(-1)
+    w = np.array([float(sp.im(sp.sympify(v))) for v in Y])
+    wmax = max(np.abs(w).max(), 1e-12)
+    dmin = min(float(b.distance) for b in mm["bond"]["representative"].values())
+    for sb in site_bond:
+        for i, b in enumerate(mm["bond"]["cell"][sb]):
+            wi = w[i % len(w)]
+            if abs(wi) < 1e-8 * wmax:
+                continue
+            v = np.sign(wi) * np.asarray(b.vector, dtype=float)
+            qtdraw.add_vector(
+                position=np.asarray(b.center, dtype=float).tolist(),
+                direction=v.tolist(),
+                length=-BOND_FLOW_LENGTH * abs(wi) / wmax,
+                width=BOND_FLOW_WIDTH * dmin,
+                color=BOND_FLOW_COLOR,
+                cartesian=False,
+                name=name,
+            )
+
+
+# ==================================================
 def draw_samb_figure(qtdraw, mm, tag, size=None, axial_style="arrow"):
     """
     Draw an atomic (x), cluster (y) or combined (z) SAMB.
@@ -477,6 +521,10 @@ def draw_samb_figure(qtdraw, mm, tag, size=None, axial_style="arrow"):
     if kind == "cluster":  # atomic SAMB = Q0.
         wp, ckey, comp = mm["cluster_id"][tag]
         site_bond = [sb for sb, w in mm["wyckoff"].items() if w == wp]
+        if "@" in wp and ckey[0] in ("T", "M"):  # antisymmetric bond cluster: flow along the bonds.
+            draw_structure(qtdraw, mm, site_bond)
+            draw_bond_flow(qtdraw, mm, site_bond, ckey, comp, name=tag)
+            return
         terms = [(1, sp.S(1), "Q", ckey, comp)]
     else:
         _, usamb, _, _ = mm["combined_id"][tag]

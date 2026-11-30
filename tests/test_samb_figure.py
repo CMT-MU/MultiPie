@@ -109,14 +109,33 @@ def test_samb_figure_invalid(model, bad):
 
 # ==================================================
 def test_cluster_samb_drawn_as_q0(model):
-    # a cluster SAMB is drawn as a combined SAMB with the atomic Q0: polar spheres of one sign only.
+    # a cluster SAMB is drawn as a combined SAMB with the atomic Q0 (spheres of one sign), except an antisymmetric
+    # (T, M) bond cluster, drawn as arrows along the bonds whose directions follow the sign of Im(Y).
     mm, files, _ = model
     tags = list(mm["cluster_id"])
     mm.save_samb_qtdraw(tags)
+    n_flow = 0
     for tag in tags:
-        orbitals = [kw for m, _, kw in files[f"sq_{tag}.qtdw"] if m == "add_orbital"]
-        assert orbitals and all(kw["color"] in ("mediumaquamarine", "burlywood") for kw in orbitals)  # one sign.
-        assert all(sp.sympify(kw["shape"]).is_constant() for kw in orbitals)
+        wp, ckey, comp = mm["cluster_id"][tag]
+        calls = files[f"sq_{tag}.qtdw"]
+        orbitals = [kw for m, _, kw in calls if m == "add_orbital"]
+        vectors = [kw for m, _, kw in calls if m == "add_vector"]
+        if "@" in wp and ckey[0] in "TM":
+            n_flow += 1
+            assert not orbitals and vectors
+            sb = next(s for s, w in mm["wyckoff"].items() if w == wp)
+            Y = np.array(mm["cluster_samb"][wp][ckey][0][comp]).reshape(-1)
+            w = [float(sp.im(sp.sympify(v))) for v in Y]
+            bonds = [b for b, wi in zip(mm["bond"]["cell"][sb], w) if abs(wi) > 1e-8]
+            for b, wi, kw in zip(bonds, [wi for wi in w if abs(wi) > 1e-8], vectors):
+                assert np.allclose(kw["direction"], np.sign(wi) * np.asarray(b.vector, dtype=float))
+                assert np.isclose(-kw["length"], 0.7 * abs(wi) / max(abs(x) for x in w))
+                assert kw["color"] == "crimson"  # each arrow is a T, whatever the type of the cluster.
+        else:
+            assert orbitals and all(kw["color"] in ("mediumaquamarine", "burlywood") for kw in orbitals)  # one sign.
+            assert all(sp.sympify(kw["shape"]).is_constant() for kw in orbitals)
+            assert not vectors
+    assert n_flow > 0
 
 
 # ==================================================
