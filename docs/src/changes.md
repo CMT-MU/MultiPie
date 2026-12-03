@@ -132,6 +132,15 @@ its xyz polynomial; entries sharing all the other fields are numbered by `p`. Se
   in full precision (exact for the angles 90 and 120 degree); up to 3.5.0, they were rounded to 8 decimals (e.g.,
   $\sqrt{3}/2 \to 0.8660254$), which put errors of about $10^{-9}$ in the quantities made from them, such as the
   coefficients of the velocity operators.
+- From 3.5.2, `"samb_figure"` in the control of `ModelAnalyzer` writes one QtDraw file for each atomic, cluster, or
+  combined SAMB, `<model>/samb/<model>_x1.qtdw`, `<model>_y2.qtdw`, `<model>_z3.qtdw`, ...; `True` gives all the atomic
+  SAMB and the cluster and combined SAMB of the sites and the near bonds, and a list, e.g., `["x1", "y2", "z3"]`, gives
+  those SAMB. The harmonics are drawn as lobes colored by the sign (polar, $Q$ and $T$) and as lobes with arrows of the
+  axial vector (axial, $G$ and $M$), and from 3.5.3, an antisymmetric bond as an arrow along the bond (a flow like a bond
+  current). `"samb_figure_png": True` writes also PNG files. See {ref}`Figures of the SAMB <samb-figure>`.
+- From 3.6.0, the key `NG_sum_rule` of `"samb"` in the control of `ModelAnalyzer` is removed:
+  `"NG_sum_rule": True` is an error, and `"NG_sum_rule": False` is ignored with a warning (see
+  [Getting started](getting_started.md)). Give the weights of the local SAMB in `"parameter"`.
 
 (converting-a-model-of-ver-2)=
 ## Converting a model of Ver.2
