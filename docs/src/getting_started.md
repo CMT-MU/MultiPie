@@ -102,6 +102,7 @@ Model input files and control files are Python files that contain dictionaries, 
   - SAMB names in `samb/parameter`: names of the generated SAMBs, e.g., `"z1"`. `samb/parameter` may also be the name of a Python file containing one dictionary of the same form, given relative to `model_name/info/`, with the extension, e.g., `"my_z.py"` for `model_name/info/my_z.py` (not `"info/my_z.py"`, `"my_z"` or an absolute path). When the parameters are not empty, `mp_analyze` writes them to `model_name/info/model_name_z.py`, which is overwritten at each run; copy it to another name to edit it.
   - k-point labels in `output/dispersion/k_point`: labels used in `k_path`, without `-`, `|` and spaces, which separate the points in `k_path`.
 - `wannier/read_KS` has been removed: `"read_KS": True` is an error, and `"read_KS": False` in an old control file is ignored with a warning (remove it from the control file).
+- `samb/NG_sum_rule` has been removed: `"NG_sum_rule": True` is an error, and `"NG_sum_rule": False` in an old control file is ignored with a warning (remove it from the control file). Give the weights of the local SAMB in `samb/parameter`.
 
 ```{note}
 Strings representing mathematical expressions in input files are parsed by SymPy's `parse_expr`, which uses `eval` internally, and the model file `model_name.pkl` is stored with Python's `pickle`.

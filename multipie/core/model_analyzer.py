@@ -45,8 +45,6 @@ from multipie.util.util_model_analyzer import (
     power_energy,
     create_k_multipole,
     create_k_matrix,
-    add_local_parameter,
-    add_local_parameter_sym,
     convert_zj_atomic_var,
 )
 from multipie.util.util_wannier import (
@@ -580,6 +578,14 @@ class ModelAnalyzer(dict):
             control = copy.deepcopy(control)
             del control["wannier"]["read_KS"]
 
+        # samb/NG_sum_rule has been removed: the local weights are not determined by the Nambu-Goldstone sum rule.
+        if "NG_sum_rule" in control.get("samb", {}):
+            if control["samb"]["NG_sum_rule"]:
+                raise ValueError("'samb/NG_sum_rule' has been removed. give the weights of the local SAMB in 'samb/parameter'.")
+            logger.warning("'samb/NG_sum_rule' has been removed and is ignored. remove it from the control.")
+            control = copy.deepcopy(control)
+            del control["samb"]["NG_sum_rule"]
+
         # check unknown keys, e.g., typo.
         check_dict_keys(
             control,
@@ -1050,14 +1056,6 @@ class ModelAnalyzer(dict):
             parameter = self.read_parameter(parameter)
         # a value given as str, e.g., "1/2" or "sqrt(2)", is evaluated by SymPy.
         parameter = {tag: float(str_to_sympy(v, rational=False)) if isinstance(v, str) else v for tag, v in parameter.items()}
-
-        # determine local weight if NG_sum_rule is True.
-        ng = self.samb["NG_sum_rule"]
-        if ng and parameter:
-            parameter = add_local_parameter(matrix_info, parameter, self.model["full_matrix"]["ket"])
-        if ng:
-            parameter_sym = add_local_parameter_sym(matrix_info, self.model["full_matrix"]["ket"])
-            self["samb"]["NG_sum_rule"] = parameter_sym
 
         # output matrix.py and hr.dat.
         if parameter:

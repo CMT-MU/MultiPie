@@ -77,6 +77,8 @@ MultiPie Ver.3 は、MultiPieGen が生成した新しい群のデータベー�
 - 3.5.0 から、群の任意の上位群（`Group.supergroups`、`embedding`、`coset_decomposition`、`parent_limit`、`map_site`。群のデータの直接の上位群から）と、模型の行列 $S_{kj} = \langle Z_k, g Z_j \rangle$ と $F_j = \sum_k (\delta_{kj} - S_{kj}) \langle Z_k \rangle$（`MaterialModel.transform_samb`、`image_overlap`、`parent_forbidden_part`（位数 $n > 2$ の $g$ では、$g$ の固有値への射影を使う）、`parent_shells`、`map_bond`）を与えます。`"coset"` は任意の上位群を受け付けます（{ref}`模型の剰余類 <ja-coset-model>`を参照）。重みは、親構造を持つすべての親について与えます。
 - 3.5.1 から、模型のトレースモーメント $\Gamma$（応答テンソルの模型に依存する部分）と、$z_j$ の多項式としての 0 でない最低次の項を与えます（`ModelAnalyzer.trace_moment`。{ref}`模型のトレースモーメント <ja-trace-moment>`を参照）。
 - 3.5.1 から、セルの基本ベクトル（模型の `unit_vector`、解析の `info["A"]`）と計量を完全な精度で持ちます（90 度と 120 度では厳密）。3.5.0 までは小数 8 桁に丸めていたため（例えば $\sqrt{3}/2 \to 0.8660254$）、速度演算子の係数など、それから作る量に $10^{-9}$ 程度の誤差が入っていました。
+- 3.5.2 から、`ModelAnalyzer` の制御ファイルの `"samb_figure"` は、原子、クラスター、結合 SAMB のそれぞれについて QtDraw のファイル `<model>/samb/<model>_x1.qtdw`、`<model>_y2.qtdw`、`<model>_z3.qtdw`、… を書き出します。`True` ではすべての原子 SAMB と、サイトと近いボンドのクラスター SAMB と結合 SAMB を、リスト（例：`["x1", "y2", "z3"]`）ではその SAMB を書き出します。調和関数は、符号で色分けした lobe（極性、$Q$ と $T$）と、軸性ベクトルの矢印を入れた lobe（軸性、$G$ と $M$）で描き、3.5.3 からは反対称のボンドをボンドに沿った矢印（ボンド電流のような流れ）で描きます。`"samb_figure_png": True` で PNG ファイルも書き出します。{ref}`SAMB の図 <ja-samb-figure>`を参照してください。
+- 3.6.0 から、`ModelAnalyzer` の制御ファイルの `"samb"` のキー `NG_sum_rule` を削除しました。`"NG_sum_rule": True` はエラーになり、`"NG_sum_rule": False` は警告を出して無視します（[はじめに](getting_started_ja.md)を参照）。局所 SAMB の重みは `"parameter"` で与えてください。
 
 (ja-converting-a-model-of-ver-2)=
 ## Ver.2 の模型の変換
