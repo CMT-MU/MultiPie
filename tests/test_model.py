@@ -189,3 +189,24 @@ def test_removed_model_keys(key, value):
     model = {"model": "chain", "group": 123, "site": {"H": ("[0,0,0]", "s")}, "bond": [("H", "H", 1)], key: value}
     with pytest.raises(ValueError, match=f"'{key}' is removed in MultiPie Ver.3"):
         MaterialModel().analyze(model)
+
+
+# ==================================================
+def test_ng_sum_rule_removed(graphene_dir, tmp_path, caplog):
+    # samb/NG_sum_rule has been removed: True is an error, and False is ignored with a warning.
+    import shutil
+
+    topdir, _ = graphene_dir
+    shutil.copytree(os.path.join(topdir, "graphene"), os.path.join(tmp_path, "graphene"))
+    control = {"samb": {"model": "graphene", "parameter": {"z2": 1.0}, "NG_sum_rule": True}}
+    with pytest.raises(ValueError, match="'samb/NG_sum_rule' has been removed"):
+        ModelAnalyzer(str(tmp_path)).analyze(control)
+
+    control["samb"]["NG_sum_rule"] = False
+    control["output"] = {"dispersion": {"k_path": None}}
+    ma = ModelAnalyzer(str(tmp_path))
+    ma.analyze(control)
+    assert "'samb/NG_sum_rule' has been removed and is ignored" in caplog.text
+    assert control["samb"]["NG_sum_rule"] is False  # the given control is not changed.
+    assert ma.parameter == {"z2": 1.0}
+    assert "NG_sum_rule" not in ma["samb"]
