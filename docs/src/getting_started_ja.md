@@ -106,6 +106,7 @@ MultiPie Ver.3 では、4 つの f 軌道の名前を変えました。古い名
   - `samb/parameter` の SAMB 名：生成した SAMB の名前（例：`"z1"`）。`samb/parameter` には、同じ形の辞書を 1 つ含む Python ファイルの名前を与えることもできます。そのときは `model_name/info/` からの相対パスで、拡張子を付けて与えます（例：`model_name/info/my_z.py` なら `"my_z.py"`。`"info/my_z.py"`、`"my_z"`、絶対パスではありません）。パラメータが空でないとき、`mp_analyze` はそれを `model_name/info/model_name_z.py` に書き出します。このファイルは実行のたびに上書きされるので、編集する場合は別の名前にコピーしてください。
   - `output/dispersion/k_point` の k 点のラベル：`k_path` で使うラベルで、`-`、`|`、空白を含まないもの（これらは `k_path` で点を区切るのに使います）。
 - `wannier/read_KS` は削除しました：`"read_KS": True` はエラーになり、古い制御ファイルにある `"read_KS": False` は警告を出して無視します（制御ファイルから削除してください）。
+- `samb/NG_sum_rule` は削除しました：`"NG_sum_rule": True` はエラーになり、古い制御ファイルにある `"NG_sum_rule": False` は警告を出して無視します（制御ファイルから削除してください）。局所 SAMB の重みは `samb/parameter` で与えてください。
 
 ```{note}
 入力ファイル中の数式を表す文字列は、SymPy の `parse_expr` で解析します。これは内部で `eval` を使います。また、模型のファイル `model_name.pkl` は Python の `pickle` で保存しています。

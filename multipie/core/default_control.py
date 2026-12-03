@@ -30,7 +30,6 @@ default_control = {
         "samb_figure": False,  # save SAMB QtDraw files ? True (all x, and y, z of sites and bonds with neighbor < qtdraw/max_neighbor of the model) or list of SAMB, e.g. ["x1", "y2", "z3"].
         "samb_figure_png": False,  # save also PNG files of the SAMB figures ?
         "k_multipole": False,  # compute momentum multipole ?
-        "NG_sum_rule": False,  # Nambu-Goldstone sum rule ?
     },
     "wannier": {  # Closest Wannier (CW) or SymWannier setting.
         "dir": "wannier",  # directory for wannier input, i.e., "./seedname/wannier".
