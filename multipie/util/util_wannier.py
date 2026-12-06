@@ -1147,11 +1147,11 @@ def create_ket_wannier_multipie(wannier_info, tol=1e-4):
         tol (float, optional): tolerance to match projection centres with atoms (fractional).
 
     Returns:
-        - (list) -- idx for converting from wannier to multipie. <m|w> = delta(m.w2m(w)).
-        - (list) -- idx for converting from multipie to wannier. <m|w> = delta(w,m2w(m)).
-        - (list) -- ket_multipie name. |m>.
-        - (list) -- projection centre in fractional coordinate (in multipie order). |m>(pos).
-        - (list) -- projection centre in cartesian coordinate (in multipie order). |m>(pos).
+        - (list) -- idx for converting from wannier to multipie. ``<m|w> = delta(m,w2m(w))``.
+        - (list) -- idx for converting from multipie to wannier. ``<m|w> = delta(w,m2w(m))``.
+        - (list) -- ket_multipie name. ``|m>``.
+        - (list) -- projection centre in fractional coordinate (in multipie order). ``|m>(pos)``.
+        - (list) -- projection centre in cartesian coordinate (in multipie order). ``|m>(pos)``.
 
     Note:
         - each projection centre (nw2n is its index in "nnkp") is matched with an atom in "win" modulo lattice translations.
