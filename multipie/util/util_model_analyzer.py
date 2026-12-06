@@ -768,7 +768,7 @@ def power_energy(Ek, power):
         power (float): power (positive).
 
     Returns:
-        - (ndarray) -- Ek^power, or -|Ek|^power where Ek^power is not a real number (negative Ek with non-integer power).
+        - (ndarray) -- Ek^power, or ``-|Ek|^power`` where Ek^power is not a real number (negative Ek with non-integer power).
     """
     with np.errstate(invalid="ignore"):
         value = np.power(Ek, power)
