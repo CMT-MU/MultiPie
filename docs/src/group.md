@@ -302,7 +302,7 @@ ex, U.T
 [(key.X, key.Gamma) for key in h.select(l=1).named_keys()]
 ```
 
-`Group.tag_multipole(key, comp=None, latex=False, superscript="")` gives the symbol of a multipole; `comp` is the
+`Group.tag_multipole(key, comp=None, latex=False, superscript="", vector=False, internal=False)` gives the symbol of a multipole; `comp` is the
 component from 0, and all the components are given when it is `None`:
 
 ```{code-cell} ipython3

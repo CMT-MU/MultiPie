@@ -5,6 +5,7 @@
     multipie.util.util_atomic_multipole
     multipie.util.util_atomic_multipole_operator
     multipie.util.util_binary
+    multipie.util.util_constant
     multipie.util.util_convert
     multipie.util.util_crystal
     multipie.util.util_dict

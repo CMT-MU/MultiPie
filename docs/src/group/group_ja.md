@@ -21,8 +21,8 @@ kernelspec:
 | [対称操作](#ja-group-symmetry-operation) | `symmetry_operation`, `tag_symmetry_operation()` |
 | [指標と表現行列](#ja-group-character) | `character`, `representation_matrix`, `tag_irrep()` |
 | [Wyckoff 位置](#ja-group-wyckoff) | `wyckoff`, `find_wyckoff()`, `find_wyckoff_site()`, `find_wyckoff_bond()`, `create_cell_site()`, `create_cell_bond()` |
-| [調和関数](#ja-group-harmonics) | `harmonics`, `multipolar_harmonics`, `tag_multipole()` |
-| [原子基底と原子 SAMB](#ja-group-atomic) | `atomic_basis()`, `tag_atomic_basis()`, `tag_atomic_basis_proj()`, `atomic_samb()`, `transform_atomic_samb()`, `create_atomic_samb_L()` |
+| [調和関数](#ja-group-harmonics) | `harmonics`, `multipolar_harmonics`, `multipolar_harmonics_expression()`, `tag_multipole()` |
+| [原子基底と原子 SAMB](#ja-group-atomic) | `atomic_basis()`, `tag_atomic_basis()`, `tag_atomic_basis_proj()`, `atomic_samb()`, `transform_atomic_samb()`, `create_atomic_samb_L()`, `atomic_multipole_operator()` |
 | [クラスター SAMB と結合 SAMB](#ja-group-cluster) | `cluster_samb()`, `combined_samb()`, `cg()`, `multipole_cluster_samb()`, `combined_object()` |
 | [対称操作による変換](#ja-group-transform) | `transform_vector()`, `transform_multipole()`, `create_cell_vector()`, `create_cell_multipole()` |
 | [磁気群と応答テンソル](#ja-group-magnetic) | `active_multipole`, `response_tensor_all()`, `response_tensor()` |
@@ -287,7 +287,7 @@ ex, U.T
 [(key.X, key.Gamma) for key in h.select(l=1).named_keys()]
 ```
 
-`Group.tag_multipole(key, comp=None, latex=False, superscript="")` は多極子の記号を与えます。`comp` は 0 から数える成分で、`None` のときはすべての成分を与えます。
+`Group.tag_multipole(key, comp=None, latex=False, superscript="", vector=False, internal=False)` は多極子の記号を与えます。`comp` は 0 から数える成分で、`None` のときはすべての成分を与えます。
 
 ```{code-cell} ipython3
 Group.tag_multipole(("Q", 2, "Eg", -1, -1, 0, 0, "q"))
@@ -303,6 +303,12 @@ Group.tag_multipole(("Q", 2, "Eg", -1, -1, 0, 0, "q"), 1, latex=True, superscrip
 mh = g.multipolar_harmonics
 coeff, ex = mh[("G", 0, "A1u", -1, -1, 1, 1, "g")]
 ex
+```
+
+`multipolar_harmonics_expression(X, l, m, s, k, x, internal)`（クラスメソッド）は、球面基底の成分 $m$ の式を、任意の階数について与えます。軌道の部分はつねに極性です（{ref}`成分の式 <ja-multipolar-harmonics-expression>`を参照）。
+
+```{code-cell} ipython3
+Group.multipolar_harmonics_expression("G", 0, 0, s=1, k=1, x="g")
 ```
 
 (ja-group-atomic)=
@@ -357,6 +363,12 @@ len(g.atomic_samb("lg", (1, 2))), len(g.atomic_samb("lgs", (1, 1)))  # p-d ブ�
 
 - `transform_atomic_samb(samb, U_ket, U_bra)` は原子 SAMB を別の基底に変換します。基底は、方域基底からのユニタリー行列か、群の立方晶・六方晶の基底を表す階数で与えます。
 - `create_atomic_samb_L(L)` は、$|L, M\rangle$ 基底（階数 $L$）の原子多極子を定義から作ります。
+
+`atomic_multipole_operator(X, l, m, s, k)`（静的メソッド）は、原子多極子 $X_{lm}^{(s)}(k)$ を、位置、軌道角運動量、パウリ行列の演算子として与えます（JPSJ 89, 104704 (2020)。{ref}`演算子の式 <ja-atomic-multipole-operator>`を参照）。
+
+```{code-cell} ipython3
+Group.atomic_multipole_operator("M", 1, 0, s=1, k=-1)  # スピン、sigma_z。
+```
 
 (ja-group-cluster)=
 ## 7. クラスター SAMB と結合 SAMB
