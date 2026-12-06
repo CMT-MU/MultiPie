@@ -1,0 +1,1007 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>multipie.util.util_convert &#8212; MultiPie</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2106c826" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/multipie/util/util_convert';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/custom.js?v=7f87e22d"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/multipie_logo.png" class="logo__image only-light" alt="MultiPie - Home"/>
+    <img src="../../../_static/multipie_logo.png" class="logo__image only-dark pst-js-only" alt="MultiPie - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../src/overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/install.html">Installing MultiPie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/getting_started.html">Getting Started</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://cmt-mu.github.io/MultiPieGen/src/group_info.html">Group information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/guide.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/atomic_multipole_table.html">Atomic multipole operators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/group.html">Using the Group class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/materials.html">Examples of materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/post_processing.html">Post-processing tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/changes.html">Changes from Ver.2</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../src/api_core.html">Core</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_core/init.html">Type</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_core/cmd.html">Create function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_core/group.html">Group</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_core/material_model.html">Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_core/model_analyzer.html">ModelAnalyzer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../src/api_util.html">Utility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_atomic_multipole.html">Atomic multipole</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_atomic_multipole_operator.html">Atomic multipole operator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_binary.html">Binary data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_constant.html">Constant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_convert.html">Convert</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_crystal.html">Crystal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_dict.html">Dict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_gram_schmidt.html">Gram-Schmidt orthonormalization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_harmonics.html">Harmonics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_material_model_pdf.html">PDF creator for Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_material_model.html">Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_model_analyzer.html">Model Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_multipolar_harmonics.html">Multipolar harmonics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_pdf_latex.html">PDF creator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_plot.html">Plot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_response_tensor.html">Response tensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_coset.html">Coset of a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_supergroup.html">Supergroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_samb.html">SAMB</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_samb_figure.html">SAMB figure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_tag.html">Tag</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_trace_moment.html">Trace moments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_wannier.html">Wannier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_wyckoff.html">Wyckoff position</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util.html">Versatile</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/CMT-MU/MultiPie.git" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for multipie.util.util_convert</h1><div class="highlight"><pre>
+<span></span><span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># Copyright (C) 2021- The MultiPie developers</span>
+<span class="c1">#</span>
+<span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+
+<span class="sd">"""</span>
+<span class="sd">Conversion of a model (.pkl) of MultiPie Ver.2, or of Ver.3 before 3.2.0, into the current version.</span>
+
+<span class="sd">The model is created again from the input rebuilt from the old model. The weights z_j of the SAMB of Ver.2 are</span>
+<span class="sd">converted by projection; those of Ver.3 before 3.2.0, whose SAMB are the same but numbered in another order, are</span>
+<span class="sd">renumbered.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gzip</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">sparse</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">multipie.core.group</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">multipie.core.material_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaterialModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">multipie.core.default_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">default_model</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">multipie.util.util_crystal</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_cell_info</span><span class="p">,</span> <span class="n">create_igrid</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">multipie.util.util_material_model</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">get_basis_type</span><span class="p">,</span>
+    <span class="n">parse_representative_site</span><span class="p">,</span>
+    <span class="n">create_site_grid</span><span class="p">,</span>
+    <span class="n">create_site_so</span><span class="p">,</span>
+    <span class="n">parse_representative_bond</span><span class="p">,</span>
+    <span class="n">parse_samb_select</span><span class="p">,</span>
+    <span class="n">SEARCH_CELL_RANGE</span><span class="p">,</span>
+    <span class="n">RENAMED_ORBITAL</span><span class="p">,</span>
+    <span class="n">REMOVED_MODEL_KEY</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1"># tolerance of the residual of the projection (the SAMB are normalized to 1).</span>
+<span class="n">CONVERT_TOL</span> <span class="o">=</span> <span class="mf">1e-8</span>
+<span class="c1"># tolerance to identify the distance of a bond (Angstrom, or the unit of the cell).</span>
+<span class="n">DISTANCE_TOL</span> <span class="o">=</span> <span class="mf">1e-5</span>
+<span class="c1"># denominators tried to write a coordinate as a fraction.</span>
+<span class="n">MAX_DENOMINATOR</span> <span class="o">=</span> <span class="mi">24</span>
+<span class="c1"># the version from which the combined SAMB are numbered in the current order.</span>
+<span class="n">RENUMBER_VERSION</span> <span class="o">=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="model_version">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.model_version">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">model_version</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Version of MultiPie that created a model file.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        filename (str): model file (.pkl).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (str) -- version, e.g., "2.3.4".</span>
+<span class="sd">        - (dict) -- data of the model.</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="n">gzip</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">dic</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">dic</span><span class="p">[</span><span class="s2">"data"</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dic</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">and</span> <span class="s2">"data"</span> <span class="ow">in</span> <span class="n">dic</span> <span class="k">else</span> <span class="n">dic</span>
+    <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"version"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)),</span> <span class="n">data</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="major_version">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.major_version">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">major_version</span><span class="p">(</span><span class="n">version</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Major version.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        version (str): version, e.g., "2.3.4".</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (int) -- major version (0 if unknown).</span>
+<span class="sd">    """</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\d+)"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">version</span><span class="p">))</span>
+    <span class="k">return</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">m</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="version_tuple">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.version_tuple">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">version_tuple</span><span class="p">(</span><span class="n">version</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Major and minor version.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        version (str): version, e.g., "3.1.3".</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - ((int, int)) -- (major, minor), (0, 0) if unknown.</span>
+<span class="sd">    """</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\d+)(?:\.(\d+))?"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">version</span><span class="p">))</span>
+    <span class="k">return</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">m</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">))</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="needs_renumber">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.needs_renumber">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">needs_renumber</span><span class="p">(</span><span class="n">version</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Is a model of Ver.3 numbered in the old order (before 3.2.0) ?</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        version (str): version of the model.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (bool) -- 3.0.0 &lt;= version &lt; 3.2.0 ?</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">version_tuple</span><span class="p">(</span><span class="n">version</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">RENUMBER_VERSION</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_coordinate</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Coordinate as a str, a fraction if it is close to one with a small denominator.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        x (float): coordinate.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (str) -- coordinate.</span>
+<span class="sd">    """</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">limit_denominator</span><span class="p">(</span><span class="n">MAX_DENOMINATOR</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-6</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">repr</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="mi">10</span><span class="p">))</span>
+
+
+<span class="c1"># ==================================================</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_orbital</span><span class="p">(</span><span class="n">orbital</span><span class="p">,</span> <span class="n">basis_type</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Orbitals of a site in the input format of Ver.3.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        orbital ([[str]]): orbitals of the representative site of Ver.2, in the order of rank.</span>
+<span class="sd">        basis_type (str): basis type, "jml/lgs/lg".</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - ([str]) -- orbitals.</span>
+<span class="sd">        - ([(str, str)]) -- renamed orbitals, [(old, new)].</span>
+<span class="sd">    """</span>
+    <span class="n">lst</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">renamed</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">rank</span><span class="p">,</span> <span class="n">block</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">orbital</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">block</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">basis_type</span> <span class="o">==</span> <span class="s2">"lgs"</span><span class="p">:</span>  <span class="c1"># (px,u) -&gt; px, the spin is given by "spinful".</span>
+                <span class="n">o</span> <span class="o">=</span> <span class="n">o</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"()"</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="k">elif</span> <span class="n">basis_type</span> <span class="o">==</span> <span class="s2">"jml"</span><span class="p">:</span>  <span class="c1"># (j,m) of rank 1 -&gt; (j,p), a full multiplet of j.</span>
+                <span class="n">o</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">o</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s1">'()'</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="s1">'spdf'</span><span class="p">[</span><span class="n">rank</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span>
+            <span class="k">if</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">RENAMED_ORBITAL</span><span class="p">:</span>
+                <span class="n">renamed</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">o</span><span class="p">,</span> <span class="n">RENAMED_ORBITAL</span><span class="p">[</span><span class="n">o</span><span class="p">]))</span>
+                <span class="n">o</span> <span class="o">=</span> <span class="n">RENAMED_ORBITAL</span><span class="p">[</span><span class="n">o</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">o</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">lst</span><span class="p">:</span>
+                <span class="n">lst</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">o</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">lst</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">renamed</span><span class="p">))</span>
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="renamed_orbital">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.renamed_orbital">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">renamed_orbital</span><span class="p">(</span><span class="n">orbital</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Orbital with the f orbitals renamed in Ver.3, e.g., "(f3x,u)" -&gt; "(fx,u)".</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        orbital (str): orbital of Ver.2.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (str) -- orbital of Ver.3.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\b("</span> <span class="o">+</span> <span class="s2">"|"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">RENAMED_ORBITAL</span><span class="p">)</span> <span class="o">+</span> <span class="sa">r</span><span class="s2">")\b"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="n">RENAMED_ORBITAL</span><span class="p">[</span><span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">]],</span> <span class="n">orbital</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="rebuild_model_input">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.rebuild_model_input">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">rebuild_model_input</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Rebuild the model input from the data of a model of Ver.2.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        data (dict): data of the model of Ver.2.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (dict) -- model input (the neighbors of "bond" are those of Ver.2).</span>
+<span class="sd">        - (dict) -- notes, {"renamed_orbital": {site: [(old, new)]}, "removed_key": {key: value}}.</span>
+<span class="sd">    """</span>
+    <span class="n">basis_type</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"basis_type"</span><span class="p">]</span>
+    <span class="n">site</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">renamed</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"site"</span><span class="p">][</span><span class="s2">"representative"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">orbital</span><span class="p">,</span> <span class="n">ren</span> <span class="o">=</span> <span class="n">_orbital</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">orbital</span><span class="p">,</span> <span class="n">basis_type</span><span class="p">)</span>
+        <span class="n">site</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"["</span> <span class="o">+</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_coordinate</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">r</span><span class="o">.</span><span class="n">position</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"]"</span><span class="p">,</span> <span class="n">orbital</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">ren</span><span class="p">:</span>
+            <span class="n">renamed</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">ren</span>
+
+    <span class="n">bond</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"bond"</span><span class="p">][</span><span class="s2">"representative"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">bond</span><span class="o">.</span><span class="n">setdefault</span><span class="p">((</span><span class="n">b</span><span class="o">.</span><span class="n">tail</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">head</span><span class="p">),</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">neighbor</span><span class="p">)</span>
+    <span class="n">bond</span> <span class="o">=</span> <span class="p">[(</span><span class="n">t</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">n</span><span class="p">))</span> <span class="k">for</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">bond</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">option</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">src</span><span class="p">):</span>  <span class="c1"># the keys of Ver.3 with a value other than the default.</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">default_model</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="ow">and</span> <span class="n">v</span> <span class="o">!=</span> <span class="n">default_model</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="n">k</span><span class="p">]}</span>
+
+    <span class="n">irrep</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">Group</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"group"</span><span class="p">])</span><span class="o">.</span><span class="n">character</span><span class="p">[</span><span class="s2">"table"</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">same</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>  <span class="c1"># the order of a list does not matter (e.g., the irreps sorted in another order).</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">a</span><span class="p">))</span> <span class="o">==</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">a</span> <span class="o">==</span> <span class="n">b</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">select</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>  <span class="c1"># the conditions other than the default.</span>
+        <span class="n">default</span> <span class="o">=</span> <span class="n">parse_samb_select</span><span class="p">(</span><span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">default_model</span><span class="p">[</span><span class="n">key</span><span class="p">]),</span> <span class="n">irrep</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"X"</span><span class="p">,</span> <span class="s2">"l"</span><span class="p">,</span> <span class="s2">"Gamma"</span><span class="p">,</span> <span class="s2">"s"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">same</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">default</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">))}</span>
+
+    <span class="n">model</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"model"</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="s2">"model"</span><span class="p">],</span>
+        <span class="s2">"group"</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="s2">"group"</span><span class="p">],</span>
+        <span class="s2">"cell"</span><span class="p">:</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"cell_info"</span><span class="p">][</span><span class="s2">"cell"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
+        <span class="s2">"spinful"</span><span class="p">:</span> <span class="n">basis_type</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"lgs"</span><span class="p">,</span> <span class="s2">"jml"</span><span class="p">),</span>
+        <span class="s2">"site"</span><span class="p">:</span> <span class="n">site</span><span class="p">,</span>
+        <span class="s2">"bond"</span><span class="p">:</span> <span class="n">bond</span><span class="p">,</span>
+        <span class="s2">"SAMB_select"</span><span class="p">:</span> <span class="n">select</span><span class="p">(</span><span class="s2">"SAMB_select"</span><span class="p">),</span>
+        <span class="s2">"atomic_select"</span><span class="p">:</span> <span class="n">select</span><span class="p">(</span><span class="s2">"atomic_select"</span><span class="p">),</span>
+        <span class="s2">"site_select"</span><span class="p">:</span> <span class="n">select</span><span class="p">(</span><span class="s2">"site_select"</span><span class="p">),</span>
+        <span class="s2">"bond_select"</span><span class="p">:</span> <span class="n">select</span><span class="p">(</span><span class="s2">"bond_select"</span><span class="p">),</span>
+        <span class="s2">"toroidal_priority"</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="s2">"toroidal_priority"</span><span class="p">],</span>
+        <span class="s2">"qtdraw"</span><span class="p">:</span> <span class="n">option</span><span class="p">(</span><span class="s2">"qtdraw"</span><span class="p">,</span> <span class="s2">"qtdraw_prop"</span><span class="p">),</span>
+        <span class="s2">"pdf"</span><span class="p">:</span> <span class="n">option</span><span class="p">(</span><span class="s2">"pdf"</span><span class="p">,</span> <span class="s2">"pdf_ctrl"</span><span class="p">),</span>
+    <span class="p">}</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">v</span> <span class="o">!=</span> <span class="p">{}</span> <span class="ow">or</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"site"</span><span class="p">,)}</span>
+    <span class="n">removed</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">REMOVED_MODEL_KEY</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">data</span><span class="p">}</span>
+
+    <span class="k">return</span> <span class="n">model</span><span class="p">,</span> <span class="p">{</span><span class="s2">"renamed_orbital"</span><span class="p">:</span> <span class="n">renamed</span><span class="p">,</span> <span class="s2">"removed_key"</span><span class="p">:</span> <span class="n">removed</span><span class="p">}</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="bond_shell_distance">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.bond_shell_distance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">bond_shell_distance</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tail</span><span class="p">,</span> <span class="n">head</span><span class="p">,</span> <span class="n">max_neighbor</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Distances of the neighbor shells of a bond in Ver.3.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        model (dict): model input.</span>
+<span class="sd">        tail (str): tail site.</span>
+<span class="sd">        head (str): head site.</span>
+<span class="sd">        max_neighbor (int): max. neighbor (all shells for a point group).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - ([float]) -- distance of each neighbor, 1, 2, ...</span>
+<span class="sd">    """</span>
+    <span class="n">group</span> <span class="o">=</span> <span class="n">Group</span><span class="p">(</span><span class="n">model</span><span class="p">[</span><span class="s2">"group"</span><span class="p">])</span>
+    <span class="n">cell_info</span> <span class="o">=</span> <span class="n">get_cell_info</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">crystal</span><span class="p">,</span> <span class="n">model</span><span class="p">[</span><span class="s2">"cell"</span><span class="p">])</span>
+    <span class="n">G</span> <span class="o">=</span> <span class="n">cell_info</span><span class="p">[</span><span class="s2">"G"</span><span class="p">][</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+    <span class="n">basis_type</span> <span class="o">=</span> <span class="n">get_basis_type</span><span class="p">(</span><span class="n">model</span><span class="p">[</span><span class="s2">"site"</span><span class="p">],</span> <span class="n">model</span><span class="p">[</span><span class="s2">"spinful"</span><span class="p">])</span>
+    <span class="n">basis_info</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">group</span><span class="o">.</span><span class="n">atomic_basis</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"jml"</span><span class="p">,</span> <span class="s2">"lgs"</span><span class="p">,</span> <span class="s2">"lg"</span><span class="p">]}</span>
+    <span class="n">igrid</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">group</span><span class="o">.</span><span class="n">is_point_group</span> <span class="k">else</span> <span class="n">create_igrid</span><span class="p">(</span><span class="n">SEARCH_CELL_RANGE</span><span class="p">)</span>
+    <span class="n">site</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">model</span><span class="p">[</span><span class="s2">"site"</span><span class="p">][</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">([</span><span class="n">tail</span><span class="p">,</span> <span class="n">head</span><span class="p">])}</span>
+    <span class="n">site_dict</span> <span class="o">=</span> <span class="n">parse_representative_site</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">site</span><span class="p">,</span> <span class="n">basis_type</span><span class="p">,</span> <span class="n">basis_info</span><span class="p">)</span>
+    <span class="n">site_grid</span> <span class="o">=</span> <span class="n">create_site_grid</span><span class="p">(</span><span class="n">site_dict</span><span class="p">,</span> <span class="n">igrid</span><span class="p">)</span>
+    <span class="n">site_so</span> <span class="o">=</span> <span class="n">create_site_so</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">site_dict</span><span class="p">)</span>
+    <span class="n">bond</span> <span class="o">=</span> <span class="p">[(</span><span class="n">tail</span><span class="p">,</span> <span class="n">head</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_neighbor</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)))]</span>
+    <span class="n">rep</span> <span class="o">=</span> <span class="n">parse_representative_bond</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">site_grid</span><span class="p">,</span> <span class="n">site_so</span><span class="p">,</span> <span class="n">site_dict</span><span class="p">,</span> <span class="n">bond</span><span class="p">,</span> <span class="kc">False</span><span class="p">)[</span><span class="s2">"representative"</span><span class="p">]</span>
+    <span class="n">distance</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">rep</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">distance</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">neighbor</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">distance</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">distance</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">distance</span><span class="p">)]</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="remap_neighbor">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.remap_neighbor">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remap_neighbor</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">max_neighbor</span><span class="o">=</span><span class="mi">2000</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Choose the neighbors of Ver.3 by the distances of the bonds of Ver.2.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        model (dict): model input rebuilt by rebuild_model_input (modified in place).</span>
+<span class="sd">        data (dict): data of the model of Ver.2.</span>
+<span class="sd">        max_neighbor (int, optional): max. neighbor to search.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (dict) -- changed neighbors, {(tail, head): (neighbors of Ver.2, neighbors of Ver.3)}.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        - Ver.2 searched the bonds in a finite range of cells (search_cell_range), which may miss a part of the neighbor</span>
+<span class="sd">          shells and shift the numbering of the farther neighbors. Ver.3 finds all the shells, so the neighbors are chosen</span>
+<span class="sd">          as the shells at the distances of the bonds of Ver.2.</span>
+<span class="sd">    """</span>
+    <span class="n">dist2</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"bond"</span><span class="p">][</span><span class="s2">"representative"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">dist2</span><span class="o">.</span><span class="n">setdefault</span><span class="p">((</span><span class="n">b</span><span class="o">.</span><span class="n">tail</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">head</span><span class="p">),</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">distance</span><span class="p">)</span>
+
+    <span class="n">changed</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">bond</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">tail</span><span class="p">,</span> <span class="n">head</span><span class="p">,</span> <span class="n">neighbor</span> <span class="ow">in</span> <span class="n">model</span><span class="p">[</span><span class="s2">"bond"</span><span class="p">]:</span>
+        <span class="n">d2</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">dist2</span><span class="p">[(</span><span class="n">tail</span><span class="p">,</span> <span class="n">head</span><span class="p">)])</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">neighbor</span><span class="p">)</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="n">shell</span> <span class="o">=</span> <span class="n">bond_shell_distance</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tail</span><span class="p">,</span> <span class="n">head</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">Group</span><span class="p">(</span><span class="n">model</span><span class="p">[</span><span class="s2">"group"</span><span class="p">])</span><span class="o">.</span><span class="n">is_point_group</span> <span class="ow">or</span> <span class="n">shell</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">d2</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">DISTANCE_TOL</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+                <span class="k">break</span>
+            <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="n">max_neighbor</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"bond </span><span class="si">{</span><span class="n">tail</span><span class="si">}</span><span class="s2">;</span><span class="si">{</span><span class="n">head</span><span class="si">}</span><span class="s2">: the bonds of Ver.2 are not found within </span><span class="si">{</span><span class="n">max_neighbor</span><span class="si">}</span><span class="s2"> neighbors."</span><span class="p">)</span>
+            <span class="n">n</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="n">max_neighbor</span><span class="p">)</span>
+        <span class="n">new</span> <span class="o">=</span> <span class="p">[</span><span class="n">no</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">no</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="n">i</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">DISTANCE_TOL</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">d2</span><span class="p">)]</span>
+        <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">d2</span> <span class="k">if</span> <span class="nb">all</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">d</span> <span class="o">-</span> <span class="n">i</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">DISTANCE_TOL</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">shell</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"bond </span><span class="si">{</span><span class="n">tail</span><span class="si">}</span><span class="s2">;</span><span class="si">{</span><span class="n">head</span><span class="si">}</span><span class="s2">: no neighbor shell of Ver.3 at the distance(s) </span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2"> of Ver.2."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">new</span> <span class="o">!=</span> <span class="n">neighbor</span><span class="p">:</span>
+            <span class="n">changed</span><span class="p">[(</span><span class="n">tail</span><span class="p">,</span> <span class="n">head</span><span class="p">)]</span> <span class="o">=</span> <span class="p">(</span><span class="n">neighbor</span><span class="p">,</span> <span class="n">new</span><span class="p">)</span>
+        <span class="n">bond</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">tail</span><span class="p">,</span> <span class="n">head</span><span class="p">,</span> <span class="n">new</span><span class="p">))</span>
+    <span class="n">model</span><span class="p">[</span><span class="s2">"bond"</span><span class="p">]</span> <span class="o">=</span> <span class="n">bond</span>
+
+    <span class="k">return</span> <span class="n">changed</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="samb_matrix_rows">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.samb_matrix_rows">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">samb_matrix_rows</span><span class="p">(</span><span class="n">matrices</span><span class="p">,</span> <span class="n">column</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    SAMB as the rows of a sparse matrix.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        matrices (dict): SAMB matrices, dict[zj, dict[(n1, n2, n3, m, n), value]].</span>
+<span class="sd">        column (dict): column index of (n1, n2, n3, m, n), updated in place.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - ([str]) -- names of the SAMB (rows).</span>
+<span class="sd">        - (tuple) -- (data, row, col) of the sparse matrix.</span>
+<span class="sd">    """</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">matrices</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+    <span class="n">data</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">Rmn</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">matrices</span><span class="p">[</span><span class="n">z</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="n">column</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">Rmn</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">column</span><span class="p">))</span>
+            <span class="n">data</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
+            <span class="n">row</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+            <span class="n">col</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">names</span><span class="p">,</span> <span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="ModelConverter">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.ModelConverter">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ModelConverter</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Projection of the SAMB of a model of Ver.2 onto those of the model of Ver.3.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># ==================================================</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data2</span><span class="p">,</span> <span class="n">model3</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Projection of the SAMB of Ver.2 onto those of Ver.3.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            data2 (dict): data of the model of Ver.2.</span>
+<span class="sd">            model3 (MaterialModel): model of Ver.3.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: if the kets differ, or the SAMB of Ver.2 are not in the space of those of Ver.3.</span>
+<span class="sd">        """</span>
+        <span class="n">mm2</span> <span class="o">=</span> <span class="n">MaterialModel</span><span class="p">()</span>
+        <span class="n">mm2</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="n">mm2</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">data2</span><span class="p">)</span>
+
+        <span class="n">ket2</span><span class="p">,</span> <span class="n">ket3</span> <span class="o">=</span> <span class="n">mm2</span><span class="p">[</span><span class="s2">"full_matrix"</span><span class="p">][</span><span class="s2">"ket"</span><span class="p">],</span> <span class="n">model3</span><span class="p">[</span><span class="s2">"full_matrix"</span><span class="p">][</span><span class="s2">"ket"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">k</span><span class="p">[:</span><span class="mi">4</span><span class="p">])</span> <span class="o">+</span> <span class="p">[</span><span class="n">renamed_orbital</span><span class="p">(</span><span class="n">k</span><span class="p">[</span><span class="mi">4</span><span class="p">])]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ket2</span><span class="p">]</span> <span class="o">!=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ket3</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the kets of Ver.2 and Ver.3 differ:</span><span class="se">\n</span><span class="s2">  Ver.2: </span><span class="si">{</span><span class="n">ket2</span><span class="si">}</span><span class="se">\n</span><span class="s2">  Ver.3: </span><span class="si">{</span><span class="n">ket3</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="n">Z2</span> <span class="o">=</span> <span class="n">mm2</span><span class="o">.</span><span class="n">_combined_samb_matrix</span><span class="p">(</span><span class="n">mm2</span><span class="p">[</span><span class="s2">"combined_id"</span><span class="p">],</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"value"</span><span class="p">,</span> <span class="n">bond</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">Z3</span> <span class="o">=</span> <span class="n">model3</span><span class="o">.</span><span class="n">_combined_samb_matrix</span><span class="p">(</span><span class="n">model3</span><span class="p">[</span><span class="s2">"combined_id"</span><span class="p">],</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"value"</span><span class="p">,</span> <span class="n">bond</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">column</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name2</span><span class="p">,</span> <span class="n">coo2</span> <span class="o">=</span> <span class="n">samb_matrix_rows</span><span class="p">(</span><span class="n">Z2</span><span class="p">,</span> <span class="n">column</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name3</span><span class="p">,</span> <span class="n">coo3</span> <span class="o">=</span> <span class="n">samb_matrix_rows</span><span class="p">(</span><span class="n">Z3</span><span class="p">,</span> <span class="n">column</span><span class="p">)</span>
+        <span class="n">A2</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">coo2</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="n">coo2</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">coo2</span><span class="p">[</span><span class="mi">2</span><span class="p">])),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name2</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">column</span><span class="p">)))</span>
+        <span class="n">A3</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">coo3</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="n">coo3</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">coo3</span><span class="p">[</span><span class="mi">2</span><span class="p">])),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name3</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">column</span><span class="p">)))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_A2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_A3</span> <span class="o">=</span> <span class="n">A2</span><span class="p">,</span> <span class="n">A3</span>
+
+        <span class="c1"># the SAMB are orthonormal under Tr[Z_i^dagger Z_j], unless the orbitals of a site are not a complete set of</span>
+        <span class="c1"># irreps of its site symmetry, e.g., only a part of the f orbitals: then some SAMB vanish or are linearly dependent.</span>
+        <span class="n">G3</span> <span class="o">=</span> <span class="n">A3</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span> <span class="o">@</span> <span class="n">A3</span><span class="o">.</span><span class="n">T</span> <span class="o">-</span> <span class="n">sparse</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name3</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">orthonormal</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">G3</span><span class="o">.</span><span class="n">nnz</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">G3</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">CONVERT_TOL</span><span class="p">)</span>
+
+        <span class="n">norm2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">A2</span><span class="p">)</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>  <span class="c1"># 1, or 0 for a vanishing SAMB.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">orthonormal</span><span class="p">:</span>
+            <span class="c1"># P[i, j] = Tr[Z3_i^dagger Z2_j]: z_j(Ver.3) = sum_k P[j, k] z_k(Ver.2).</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_P</span> <span class="o">=</span> <span class="p">(</span><span class="n">A3</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span> <span class="o">@</span> <span class="n">A2</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+            <span class="n">proj2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_P</span><span class="p">)</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+            <span class="n">residual</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">norm2</span> <span class="o">-</span> <span class="n">proj2</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># least squares (min. norm): A3^T z3 = A2^T z2.</span>
+            <span class="n">A3d</span> <span class="o">=</span> <span class="n">A3</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+            <span class="n">X</span><span class="p">,</span> <span class="o">*</span><span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">A3d</span><span class="p">,</span> <span class="n">A2</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">toarray</span><span class="p">(),</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_P</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+            <span class="n">residual</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">A3d</span> <span class="o">@</span> <span class="n">X</span> <span class="o">-</span> <span class="n">A2</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">toarray</span><span class="p">())</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name2</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+        <span class="c1"># zero if Z2_j is in the space spanned by the SAMB of Ver.3.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">span_residual</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">residual</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="mf">0.0</span><span class="p">))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">span_residual</span> <span class="o">&gt;</span> <span class="n">CONVERT_TOL</span><span class="p">:</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">residual</span><span class="p">))</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"the SAMB of Ver.2 are not in the space of those of Ver.3 (residual </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">span_residual</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2"> for "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name2</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">}</span><span class="s2"> of Ver.2)."</span>
+            <span class="p">)</span>
+
+    <span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="ModelConverter.convert">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.ModelConverter.convert">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parameter</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Convert the weights z_j of Ver.2 into those of Ver.3.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            parameter (dict): weights of Ver.2, dict[zj, float].</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - (dict) -- weights of Ver.3, dict[zj, float] (only the finite ones).</span>
+<span class="sd">            - (float) -- max. residual of the matrix elements of H = sum_j z_j Z_j.</span>
+<span class="sd">        """</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span><span class="n">z</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">parameter</span> <span class="k">if</span> <span class="n">z</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">name2</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2"> are not SAMB of the model of Ver.2."</span><span class="p">)</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="p">{</span><span class="n">z</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name2</span><span class="p">)}</span>
+        <span class="n">z2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name2</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">z</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">parameter</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">z2</span><span class="p">[</span><span class="n">idx</span><span class="p">[</span><span class="n">z</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+
+        <span class="n">z3</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_P</span> <span class="o">@</span> <span class="n">z2</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z3</span><span class="o">.</span><span class="n">imag</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">CONVERT_TOL</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the converted weights are not real."</span><span class="p">)</span>
+        <span class="n">z3</span> <span class="o">=</span> <span class="n">z3</span><span class="o">.</span><span class="n">real</span>
+
+        <span class="n">H2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_A2</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">z2</span>
+        <span class="n">H3</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_A3</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">z3</span>
+        <span class="n">residual</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">H2</span> <span class="o">-</span> <span class="n">H3</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="mf">0.0</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">residual</span> <span class="o">&gt;</span> <span class="n">CONVERT_TOL</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the weights are not converted: residual of H is </span><span class="si">{</span><span class="n">residual</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+
+        <span class="n">scale</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z3</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">initial</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="c1"># 12 significant digits, enough within the round-off of the projection.</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">z</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.12g</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">for</span> <span class="n">z</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name3</span><span class="p">,</span> <span class="n">z3</span><span class="p">)</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">CONVERT_TOL</span> <span class="o">*</span> <span class="n">scale</span><span class="p">},</span> <span class="n">residual</span></div>
+</div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="ModelRenumber">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.ModelRenumber">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ModelRenumber</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Renumbering of the SAMB of a model of Ver.3 before 3.2.0 into those of the current version.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># ==================================================</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_old</span><span class="p">,</span> <span class="n">model_new</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Renumbering of the SAMB of an old model of Ver.3.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            data_old (dict): data of the model of Ver.3 before 3.2.0.</span>
+<span class="sd">            model_new (MaterialModel): model of the current version.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: if the kets differ, or the SAMB do not agree one to one.</span>
+
+<span class="sd">        Note:</span>
+<span class="sd">            - the SAMB are matched by (site/bond and bra-ket block, multipole key, component) of combined_id, and their</span>
+<span class="sd">              matrices must agree.</span>
+<span class="sd">        """</span>
+        <span class="n">mm_old</span> <span class="o">=</span> <span class="n">MaterialModel</span><span class="p">()</span>
+        <span class="n">mm_old</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="n">mm_old</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">data_old</span><span class="p">)</span>
+
+        <span class="n">ket_old</span><span class="p">,</span> <span class="n">ket_new</span> <span class="o">=</span> <span class="n">mm_old</span><span class="p">[</span><span class="s2">"full_matrix"</span><span class="p">][</span><span class="s2">"ket"</span><span class="p">],</span> <span class="n">model_new</span><span class="p">[</span><span class="s2">"full_matrix"</span><span class="p">][</span><span class="s2">"ket"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ket_old</span><span class="p">]</span> <span class="o">!=</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ket_new</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the kets of the old and new models differ:</span><span class="se">\n</span><span class="s2">  old: </span><span class="si">{</span><span class="n">ket_old</span><span class="si">}</span><span class="se">\n</span><span class="s2">  new: </span><span class="si">{</span><span class="n">ket_new</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">key</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">idx</span><span class="p">,</span> <span class="n">comp</span> <span class="o">=</span> <span class="n">v</span>
+            <span class="k">return</span> <span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">idx</span><span class="p">),</span> <span class="n">comp</span><span class="p">)</span>
+
+        <span class="n">cid_old</span><span class="p">,</span> <span class="n">cid_new</span> <span class="o">=</span> <span class="n">mm_old</span><span class="p">[</span><span class="s2">"combined_id"</span><span class="p">],</span> <span class="n">model_new</span><span class="p">[</span><span class="s2">"combined_id"</span><span class="p">]</span>
+        <span class="n">new_z</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">(</span><span class="n">v</span><span class="p">):</span> <span class="n">z</span> <span class="k">for</span> <span class="n">z</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">cid_new</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">z</span> <span class="k">for</span> <span class="n">z</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">cid_old</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">new_z</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">missing</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">cid_old</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">cid_new</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"the SAMB of the old and new models do not agree (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cid_old</span><span class="p">)</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cid_new</span><span class="p">)</span><span class="si">}</span><span class="s2"> SAMB; "</span>
+                <span class="sa">f</span><span class="s2">"not found: </span><span class="si">{</span><span class="n">missing</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span><span class="si">}</span><span class="s2">)."</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">map</span> <span class="o">=</span> <span class="p">{</span><span class="n">z</span><span class="p">:</span> <span class="n">new_z</span><span class="p">[</span><span class="n">key</span><span class="p">(</span><span class="n">v</span><span class="p">)]</span> <span class="k">for</span> <span class="n">z</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">cid_old</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+        <span class="c1"># the matrices of the matched SAMB agree.</span>
+        <span class="n">Z_old</span> <span class="o">=</span> <span class="n">mm_old</span><span class="o">.</span><span class="n">_combined_samb_matrix</span><span class="p">(</span><span class="n">cid_old</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"value"</span><span class="p">,</span> <span class="n">bond</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">Z_new</span> <span class="o">=</span> <span class="n">model_new</span><span class="o">.</span><span class="n">_combined_samb_matrix</span><span class="p">(</span><span class="n">cid_new</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"value"</span><span class="p">,</span> <span class="n">bond</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">column</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">name_old</span><span class="p">,</span> <span class="n">coo_old</span> <span class="o">=</span> <span class="n">samb_matrix_rows</span><span class="p">(</span><span class="n">Z_old</span><span class="p">,</span> <span class="n">column</span><span class="p">)</span>
+        <span class="n">name_new</span><span class="p">,</span> <span class="n">coo_new</span> <span class="o">=</span> <span class="n">samb_matrix_rows</span><span class="p">(</span><span class="n">Z_new</span><span class="p">,</span> <span class="n">column</span><span class="p">)</span>
+        <span class="n">A_old</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">coo_old</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="n">coo_old</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">coo_old</span><span class="p">[</span><span class="mi">2</span><span class="p">])),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">name_old</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">column</span><span class="p">)))</span>
+        <span class="n">A_new</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">coo_new</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="p">(</span><span class="n">coo_new</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">coo_new</span><span class="p">[</span><span class="mi">2</span><span class="p">])),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">name_new</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">column</span><span class="p">)))</span>
+        <span class="n">row_new</span> <span class="o">=</span> <span class="p">{</span><span class="n">z</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">name_new</span><span class="p">)}</span>
+        <span class="n">perm</span> <span class="o">=</span> <span class="p">[</span><span class="n">row_new</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">map</span><span class="p">[</span><span class="n">z</span><span class="p">]]</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">name_old</span><span class="p">]</span>
+        <span class="n">diff</span> <span class="o">=</span> <span class="n">A_old</span> <span class="o">-</span> <span class="n">A_new</span><span class="p">[</span><span class="n">perm</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">residual</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">diff</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">if</span> <span class="n">diff</span><span class="o">.</span><span class="n">nnz</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">residual</span> <span class="o">&gt;</span> <span class="n">CONVERT_TOL</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the matrices of the SAMB of the old and new models differ (residual </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">residual</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">)."</span><span class="p">)</span>
+
+    <span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="ModelRenumber.convert">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.ModelRenumber.convert">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">parameter</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Renumber the weights z_j.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            parameter (dict): weights of the old model, dict[zj, float].</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - (dict) -- weights of the new model, dict[zj, float], in the order of the new numbering.</span>
+<span class="sd">            - (float) -- residual (0).</span>
+<span class="sd">        """</span>
+        <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span><span class="n">z</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">parameter</span> <span class="k">if</span> <span class="n">z</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">map</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2"> are not SAMB of the old model."</span><span class="p">)</span>
+        <span class="n">new</span> <span class="o">=</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">map</span><span class="p">[</span><span class="n">z</span><span class="p">]:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">z</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">parameter</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">z</span><span class="p">:</span> <span class="n">new</span><span class="p">[</span><span class="n">z</span><span class="p">]</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">new</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">z</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="p">[</span><span class="mi">1</span><span class="p">:]))},</span> <span class="mf">0.0</span></div>
+
+
+    <span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="ModelRenumber.convert_list">
+<a class="viewcode-back" href="../../../src/api_util/util_convert.html#multipie.util.util_convert.ModelRenumber.convert_list">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">convert_list</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">lst</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Renumber the SAMB in a list (the other entries, e.g., "Sx", are kept).</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            lst (list or str): list of quantities, or a str (e.g., "all"), which is kept.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - (list or str) -- renumbered list.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">lst</span>
+        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">lst</span><span class="p">]</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hiroaki Kusunose and Rikuto Oiwa
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2021-.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

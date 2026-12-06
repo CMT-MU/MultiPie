@@ -1,0 +1,1104 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>multipie.util.util_samb_figure &#8212; MultiPie</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=2106c826" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../../../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/multipie/util/util_samb_figure';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/custom.js?v=7f87e22d"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../README.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/multipie_logo.png" class="logo__image only-light" alt="MultiPie - Home"/>
+    <img src="../../../_static/multipie_logo.png" class="logo__image only-dark pst-js-only" alt="MultiPie - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../src/overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/install.html">Installing MultiPie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/getting_started.html">Getting Started</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://cmt-mu.github.io/MultiPieGen/src/group_info.html">Group information</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/guide.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/atomic_multipole_table.html">Atomic multipole operators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/group.html">Using the Group class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/materials.html">Examples of materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/post_processing.html">Post-processing tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../src/changes.html">Changes from Ver.2</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">API reference</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../src/api_core.html">Core</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_core/init.html">Type</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_core/cmd.html">Create function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_core/group.html">Group</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_core/material_model.html">Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_core/model_analyzer.html">ModelAnalyzer</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../src/api_util.html">Utility</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_atomic_multipole.html">Atomic multipole</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_atomic_multipole_operator.html">Atomic multipole operator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_binary.html">Binary data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_constant.html">Constant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_convert.html">Convert</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_crystal.html">Crystal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_dict.html">Dict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_gram_schmidt.html">Gram-Schmidt orthonormalization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_harmonics.html">Harmonics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_material_model_pdf.html">PDF creator for Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_material_model.html">Material Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_model_analyzer.html">Model Analyzer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_multipolar_harmonics.html">Multipolar harmonics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_pdf_latex.html">PDF creator</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_plot.html">Plot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_response_tensor.html">Response tensor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_coset.html">Coset of a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_supergroup.html">Supergroups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_samb.html">SAMB</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_samb_figure.html">SAMB figure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_tag.html">Tag</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_trace_moment.html">Trace moments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_wannier.html">Wannier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util_wyckoff.html">Wyckoff position</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../src/api_util/util.html">Versatile</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/CMT-MU/MultiPie.git" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for multipie.util.util_samb_figure</h1><div class="highlight"><pre>
+<span></span><span class="c1"># SPDX-License-Identifier: MPL-2.0</span>
+<span class="c1"># Copyright (C) 2021- The MultiPie developers</span>
+<span class="c1">#</span>
+<span class="c1"># This Source Code Form is subject to the terms of the Mozilla Public</span>
+<span class="c1"># License, v. 2.0. If a copy of the MPL was not distributed with this</span>
+<span class="c1"># file, You can obtain one at https://mozilla.org/MPL/2.0/.</span>
+
+<span class="sd">"""</span>
+<span class="sd">Utility for SAMB figures (QtDraw), keeping polar and axial parts distinct.</span>
+
+<span class="sd">At each center (the origin for an atomic SAMB, the sites or bond centers of the cluster otherwise), the harmonics of</span>
+<span class="sd">the atomic SAMB are multiplied by the cluster weights and summed, separately for each type X = Q, G, T, M of the</span>
+<span class="sd">atomic SAMB:</span>
+
+<span class="sd">    f_X(r) = sum_{terms with atomic type X} c * Y_cluster[i] * O_atomic(r).</span>
+
+<span class="sd">A cluster SAMB is drawn as a combined SAMB whose atomic SAMB is Q0 (O_atomic = 1), except an antisymmetric (T, M) bond</span>
+<span class="sd">cluster, which is drawn as arrows along the bonds (the flow given by Im(Y), like a bond current). The harmonics of</span>
+<span class="sd">Q_l and G_l (T_l and M_l) are the same polynomial, so that each type is drawn in its own way:</span>
+
+<span class="sd">    Q (polar, time-even): lobes abs(f) colored by sign (BrBG, teal + / brown -).</span>
+<span class="sd">    T (polar, time-odd): lobes abs(f) colored by sign (coolwarm, red + / blue -).</span>
+<span class="sd">    G (axial, time-even): translucent lobes with axial-vector arrows inside (forestgreen).</span>
+<span class="sd">    M (axial, time-odd): translucent lobes with axial-vector arrows inside (dodgerblue).</span>
+
+<span class="sd">An axial multipole of rank l is drawn as the axial-vector field A(r) = r_hat f(r_hat): an arrow along r_hat inside each</span>
+<span class="sd">lobe, outward for f &gt; 0 and inward for f &lt; 0, which transforms as an axial vector (like a spin). The contraction of</span>
+<span class="sd">r_hat O_lm with an axial vector has the parity (-1)^(l+1) of G_l. For a constant f (G_0), the arrows are put in the six</span>
+<span class="sd">directions +-x, +-y, +-z (a hedgehog). For an antisymmetric (T/M) bond cluster, Im(Y) refers to the bond direction:</span>
+<span class="sd">the object at the bond center is (atomic part) x T, the T being the flow along the bond, shown by a red arrow along the</span>
+<span class="sd">bond direction (tail to head) with the sign in the lobes. When the atomic part is Q0 (a constant), the sign and the</span>
+<span class="sd">magnitude go to the arrow and no lobe is drawn, as for a cluster SAMB. Magnitudes are normalized by the max. abs(f) of</span>
+<span class="sd">all centers and types.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">multipie.util.util_plot</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_site</span>
+
+<span class="n">x_</span><span class="p">,</span> <span class="n">y_</span><span class="p">,</span> <span class="n">z_</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"x y z"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># X: (kind, positive ring color, negative ring color, colormap of polar lobes).</span>
+<span class="n">TYPE_INFO</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Q"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"polar"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"BrBG"</span><span class="p">),</span>
+    <span class="s2">"T"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"polar"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"coolwarm"</span><span class="p">),</span>
+    <span class="s2">"G"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"axial"</span><span class="p">,</span> <span class="s2">"forestgreen"</span><span class="p">,</span> <span class="s2">"forestgreen"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+    <span class="s2">"M"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"axial"</span><span class="p">,</span> <span class="s2">"dodgerblue"</span><span class="p">,</span> <span class="s2">"dodgerblue"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="n">ARROW_COLOR</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"G"</span><span class="p">:</span> <span class="s2">"forestgreen"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">:</span> <span class="s2">"dodgerblue"</span><span class="p">}</span>
+<span class="n">BOND_FLOW_COLOR</span> <span class="o">=</span> <span class="s2">"crimson"</span>  <span class="c1"># arrows of an antisymmetric bond cluster SAMB (y): each is a T (imaginary hopping).</span>
+<span class="n">BOND_FLOW_LENGTH</span> <span class="o">=</span> <span class="mf">0.7</span>  <span class="c1"># max. arrow length / bond length.</span>
+<span class="n">BOND_FLOW_WIDTH</span> <span class="o">=</span> <span class="mf">0.025</span>  <span class="c1"># arrow width / shortest bond.</span>
+<span class="n">REVERSE_CMAP</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>  <span class="c1"># types whose colormap is reversed (surface = -f).</span>
+<span class="n">ONE_SIGN_COLOR</span> <span class="o">=</span> <span class="p">{</span>  <span class="c1"># X: (positive, negative), color of a polar lobe of one sign (middle of the colormap).</span>
+    <span class="s2">"Q"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"mediumaquamarine"</span><span class="p">,</span> <span class="s2">"burlywood"</span><span class="p">),</span>
+    <span class="s2">"T"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"darksalmon"</span><span class="p">,</span> <span class="s2">"cornflowerblue"</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="n">SAMB_FIGURE_SIZE</span> <span class="o">=</span> <span class="mf">0.5</span>  <span class="c1"># default lobe length for the max. abs(f) in draw_center.</span>
+<span class="n">SAMB_FIGURE_SIZE_RATIO</span> <span class="o">=</span> <span class="mf">0.2</span>  <span class="c1"># lobe length for the max. abs(f) / the shortest bond (cluster and combined SAMB).</span>
+<span class="n">SAMB_FIGURE_SIZE_ATOMIC</span> <span class="o">=</span> <span class="mf">0.8</span>  <span class="c1"># lobe length for an atomic SAMB at the origin.</span>
+<span class="n">SAMB_FIGURE_DIGITS</span> <span class="o">=</span> <span class="mi">5</span>  <span class="c1"># significant digits of the coefficients given to QtDraw (shorter strings are parsed faster).</span>
+
+<span class="n">_SPHERE</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">_SPHERE_DOT</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+<span class="c1"># ==================================================</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_sphere</span><span class="p">():</span>
+    <span class="k">global</span> <span class="n">_SPHERE</span><span class="p">,</span> <span class="n">_SPHERE_DOT</span>
+    <span class="k">if</span> <span class="n">_SPHERE</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="mi">2000</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span>
+        <span class="n">phi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arccos</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">i</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span>
+        <span class="n">th</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">5</span><span class="o">**</span><span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">i</span>
+        <span class="n">_SPHERE</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">phi</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">_SPHERE_DOT</span> <span class="o">=</span> <span class="n">_SPHERE</span> <span class="o">@</span> <span class="n">_SPHERE</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">return</span> <span class="n">_SPHERE</span><span class="p">,</span> <span class="n">_SPHERE_DOT</span>
+
+
+<span class="c1"># ==================================================</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_eval</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">pts</span><span class="p">):</span>
+    <span class="n">expr</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sympify</span><span class="p">(</span><span class="n">expr</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">expr</span><span class="o">.</span><span class="n">free_symbols</span><span class="p">:</span>  <span class="c1"># not is_constant(), which calls simplify.</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pts</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">expr</span><span class="p">))</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">lambdify</span><span class="p">((</span><span class="n">x_</span><span class="p">,</span> <span class="n">y_</span><span class="p">,</span> <span class="n">z_</span><span class="p">),</span> <span class="n">expr</span><span class="p">,</span> <span class="s2">"numpy"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">pts</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">pts</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">pts</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pts</span><span class="p">))</span>
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="max_abs">
+<a class="viewcode-back" href="../../../src/api_util/util_samb_figure.html#multipie.util.util_samb_figure.max_abs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">max_abs</span><span class="p">(</span><span class="n">expr</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Max. of abs(f) on the unit sphere.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        expr (sympy or str): polynomial in x, y, z.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (float) -- max. abs(f).</span>
+<span class="sd">    """</span>
+    <span class="n">pts</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_sphere</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">_eval</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">pts</span><span class="p">))))</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_polar_color</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">expr</span><span class="p">,</span> <span class="n">values</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Color and surface polynomial of a polar lobe.</span>
+
+<span class="sd">    QtDraw maps the color range to [-v, v] only when the values have both signs ([0, v] or [-v, 0] otherwise), so that</span>
+<span class="sd">    a lobe of one sign (e.g. a constant) is colored uniformly by ONE_SIGN_COLOR, the middle color of its sign.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        X (str): type, "Q" or "T".</span>
+<span class="sd">        expr (sympy): polynomial.</span>
+<span class="sd">        values (ndarray): values on the sphere points.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (str) -- color or colormap.</span>
+<span class="sd">        - (str) -- surface polynomial.</span>
+<span class="sd">    """</span>
+    <span class="n">sgn</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">X</span> <span class="ow">in</span> <span class="n">REVERSE_CMAP</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">1e-12</span> <span class="ow">and</span> <span class="n">values</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">1e-12</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">TYPE_INFO</span><span class="p">[</span><span class="n">X</span><span class="p">][</span><span class="mi">3</span><span class="p">],</span> <span class="nb">str</span><span class="p">(</span><span class="n">sgn</span> <span class="o">*</span> <span class="n">expr</span><span class="p">)</span>
+    <span class="n">positive</span> <span class="o">=</span> <span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">1e-12</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">sgn</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">ONE_SIGN_COLOR</span><span class="p">[</span><span class="n">X</span><span class="p">][</span><span class="mi">0</span> <span class="k">if</span> <span class="n">positive</span> <span class="k">else</span> <span class="mi">1</span><span class="p">],</span> <span class="s2">"1"</span>
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="lobe_directions">
+<a class="viewcode-back" href="../../../src/api_util/util_samb_figure.html#multipie.util.util_samb_figure.lobe_directions">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lobe_directions</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">min_angle</span><span class="o">=</span><span class="mf">55.0</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Directions of the lobe tips of abs(f) (local maxima on the unit sphere).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        expr (sympy or str): polynomial in x, y, z.</span>
+<span class="sd">        threshold (float, optional): keep maxima with abs(f) &gt;= threshold * max. abs(f).</span>
+<span class="sd">        min_angle (float, optional): minimum angle between two tips [deg].</span>
+<span class="sd">        values (ndarray, optional): values of expr on the sphere points (computed if None).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (list) -- [(direction ndarray, f value)].</span>
+<span class="sd">    """</span>
+    <span class="n">pts</span><span class="p">,</span> <span class="n">dots</span> <span class="o">=</span> <span class="n">_sphere</span><span class="p">()</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">_eval</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">pts</span><span class="p">)</span> <span class="k">if</span> <span class="n">values</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">values</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+    <span class="n">amax</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">amax</span> <span class="o">&lt;</span> <span class="mf">1e-12</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">a</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">0.999</span> <span class="o">*</span> <span class="n">amax</span><span class="p">:</span>  <span class="c1"># constant on the sphere (rank 0): six directions.</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="n">di</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">_eval</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">di</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:])[</span><span class="mi">0</span><span class="p">]))</span> <span class="k">for</span> <span class="n">di</span> <span class="ow">in</span> <span class="n">d</span><span class="p">]</span>
+
+    <span class="n">cosn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="mf">8.0</span><span class="p">))</span>
+    <span class="n">cosm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">min_angle</span><span class="p">))</span>
+    <span class="n">tips</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">threshold</span> <span class="o">*</span> <span class="n">amax</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">a</span><span class="p">[</span><span class="n">dots</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">cosn</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="mf">1e-12</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">pts</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&gt;</span> <span class="n">cosm</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tips</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">tips</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">pts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">])))</span>
+    <span class="k">return</span> <span class="n">tips</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_ring_points</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">sense</span><span class="p">,</span> <span class="n">arc</span><span class="o">=</span><span class="mf">300.0</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">40</span><span class="p">):</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">d</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">0.9</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+    <span class="n">e1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+    <span class="n">e1</span> <span class="o">/=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">e1</span><span class="p">)</span>
+    <span class="n">e2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">e1</span><span class="p">)</span>  <span class="c1"># e1 x e2 = d: increasing angle = counterclockwise seen from the tip.</span>
+    <span class="n">th</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">arc</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="k">if</span> <span class="n">sense</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">center</span> <span class="o">+</span> <span class="n">radius</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th</span><span class="p">),</span> <span class="n">e1</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th</span><span class="p">),</span> <span class="n">e2</span><span class="p">))</span>
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="draw_center">
+<a class="viewcode-back" href="../../../src/api_util/util_samb_figure.html#multipie.util.util_samb_figure.draw_center">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_center</span><span class="p">(</span>
+    <span class="n">qtdraw</span><span class="p">,</span>
+    <span class="n">position</span><span class="p">,</span>
+    <span class="n">poly</span><span class="p">,</span>
+    <span class="n">scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+    <span class="n">size</span><span class="o">=</span><span class="n">SAMB_FIGURE_SIZE</span><span class="p">,</span>
+    <span class="n">A</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">axial_opacity</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+    <span class="n">polar_opacity_mixed</span><span class="o">=</span><span class="mf">0.55</span><span class="p">,</span>
+    <span class="n">arrow_width</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">axial_style</span><span class="o">=</span><span class="s2">"arrow"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"samb"</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Draw polynomials of the four types at one center.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        qtdraw (PyVistaWidget): QtDraw widget.</span>
+<span class="sd">        position (array-like): center (fractional).</span>
+<span class="sd">        poly (dict): X -&gt; polynomial (sympy or str), X = Q, G, T, M.</span>
+<span class="sd">        scale (float, optional): normalization (max. abs(f) of all centers).</span>
+<span class="sd">        size (float, optional): lobe length for abs(f) = scale.</span>
+<span class="sd">        A (ndarray, optional): unit-cell vectors as columns (cartesian = A @ fractional), for the arrows.</span>
+<span class="sd">        axial_opacity (float, optional): opacity of the axial lobes.</span>
+<span class="sd">        polar_opacity_mixed (float, optional): opacity of the polar lobes when axial parts exist at the same center.</span>
+<span class="sd">        arrow_width (float, optional): width of the arrows (default: 0.06 * size).</span>
+<span class="sd">        axial_style (str, optional): "arrow" (axial vector inside each lobe) or "ring" (rotation ring at each lobe tip).</span>
+<span class="sd">        name (str, optional): group name.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">arrow_width</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">arrow_width</span> <span class="o">=</span> <span class="mf">0.06</span> <span class="o">*</span> <span class="n">size</span>
+    <span class="n">pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="k">if</span> <span class="n">A</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+    <span class="n">pts</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_sphere</span><span class="p">()</span>
+    <span class="n">poly</span> <span class="o">=</span> <span class="p">{</span><span class="n">X</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">sympify</span><span class="p">(</span><span class="n">poly</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="k">for</span> <span class="n">X</span> <span class="ow">in</span> <span class="s2">"QGTM"</span><span class="p">}</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="p">{</span><span class="n">X</span><span class="p">:</span> <span class="n">_eval</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">pts</span><span class="p">)</span> <span class="o">/</span> <span class="n">scale</span> <span class="k">for</span> <span class="n">X</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">poly</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">e</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">}</span>
+    <span class="n">poly</span> <span class="o">=</span> <span class="p">{</span><span class="n">X</span><span class="p">:</span> <span class="n">poly</span><span class="p">[</span><span class="n">X</span><span class="p">]</span> <span class="k">for</span> <span class="n">X</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">1e-8</span><span class="p">}</span>
+    <span class="n">has_axial</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">X</span> <span class="ow">in</span> <span class="n">poly</span> <span class="k">for</span> <span class="n">X</span> <span class="ow">in</span> <span class="s2">"GM"</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">X</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Q"</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">,</span> <span class="s2">"G"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">X</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">poly</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">kind</span><span class="p">,</span> <span class="n">cp</span><span class="p">,</span> <span class="n">cn</span><span class="p">,</span> <span class="n">cmap</span> <span class="o">=</span> <span class="n">TYPE_INFO</span><span class="p">[</span><span class="n">X</span><span class="p">]</span>
+        <span class="n">e</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">N</span><span class="p">(</span><span class="n">poly</span><span class="p">[</span><span class="n">X</span><span class="p">]</span> <span class="o">/</span> <span class="n">scale</span><span class="p">,</span> <span class="n">SAMB_FIGURE_DIGITS</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"polar"</span><span class="p">:</span>
+            <span class="n">color</span><span class="p">,</span> <span class="n">surf</span> <span class="o">=</span> <span class="n">_polar_color</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="n">X</span><span class="p">])</span>
+            <span class="n">op</span> <span class="o">=</span> <span class="n">polar_opacity_mixed</span> <span class="k">if</span> <span class="n">has_axial</span> <span class="k">else</span> <span class="mf">1.0</span>
+            <span class="n">qtdraw</span><span class="o">.</span><span class="n">add_orbital</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="n">surface</span><span class="o">=</span><span class="n">surf</span><span class="p">,</span> <span class="n">size</span><span class="o">=-</span><span class="n">size</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="n">op</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">pos</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">continue</span>
+
+        <span class="n">s_ax</span> <span class="o">=</span> <span class="mf">1.05</span> <span class="o">*</span> <span class="n">size</span>
+        <span class="n">qtdraw</span><span class="o">.</span><span class="n">add_orbital</span><span class="p">(</span>
+            <span class="n">shape</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="n">surface</span><span class="o">=</span><span class="s2">"1"</span><span class="p">,</span> <span class="n">size</span><span class="o">=-</span><span class="n">s_ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"silver"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="n">axial_opacity</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">pos</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">fv</span> <span class="ow">in</span> <span class="n">lobe_directions</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">values</span><span class="p">[</span><span class="n">X</span><span class="p">]):</span>
+            <span class="n">L</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">fv</span><span class="p">)</span> <span class="o">*</span> <span class="n">s_ax</span>
+            <span class="k">if</span> <span class="n">axial_style</span> <span class="o">==</span> <span class="s2">"arrow"</span><span class="p">:</span>  <span class="c1"># inside the lobe: centered at 55% of the lobe length, length 50% of it.</span>
+                <span class="n">la</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">L</span>
+                <span class="n">start</span> <span class="o">=</span> <span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.55</span> <span class="o">*</span> <span class="n">L</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">la</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">fv</span><span class="p">)</span> <span class="o">*</span> <span class="n">d</span>
+                <span class="n">qtdraw</span><span class="o">.</span><span class="n">add_vector</span><span class="p">(</span>
+                    <span class="n">position</span><span class="o">=</span><span class="p">(</span><span class="n">pos</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">start</span><span class="p">))</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                    <span class="n">direction</span><span class="o">=</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">fv</span><span class="p">)</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                    <span class="n">length</span><span class="o">=</span><span class="n">la</span><span class="p">,</span>
+                    <span class="n">width</span><span class="o">=</span><span class="n">arrow_width</span><span class="p">,</span>
+                    <span class="n">offset</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+                    <span class="n">tip_length</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span>
+                    <span class="n">color</span><span class="o">=</span><span class="n">ARROW_COLOR</span><span class="p">[</span><span class="n">X</span><span class="p">],</span>
+                    <span class="n">cartesian</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">rad</span> <span class="o">=</span> <span class="mf">0.18</span> <span class="o">*</span> <span class="n">size</span> <span class="o">+</span> <span class="mf">0.12</span> <span class="o">*</span> <span class="n">L</span>
+                <span class="n">pts</span> <span class="o">=</span> <span class="n">_ring_points</span><span class="p">(</span><span class="n">d</span> <span class="o">*</span> <span class="p">(</span><span class="n">L</span> <span class="o">+</span> <span class="mf">0.02</span> <span class="o">*</span> <span class="n">size</span><span class="p">),</span> <span class="n">d</span><span class="p">,</span> <span class="n">rad</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">fv</span><span class="p">))</span>
+                <span class="n">qtdraw</span><span class="o">.</span><span class="n">add_spline</span><span class="p">(</span>
+                    <span class="n">point</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">pts</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                    <span class="n">width</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">arrow_width</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span>
+                    <span class="n">arrow2</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="n">tip_R</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span>
+                    <span class="n">tip_length</span><span class="o">=</span><span class="mf">0.25</span> <span class="o">*</span> <span class="n">rad</span><span class="p">,</span>
+                    <span class="n">color</span><span class="o">=</span><span class="n">cp</span> <span class="k">if</span> <span class="n">fv</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">cn</span><span class="p">,</span>
+                    <span class="n">cartesian</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="n">position</span><span class="o">=</span><span class="n">pos</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+                <span class="p">)</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="harmonic_expression">
+<a class="viewcode-back" href="../../../src/api_util/util_samb_figure.html#multipie.util.util_samb_figure.harmonic_expression">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">harmonic_expression</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">comp</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Polynomial of an atomic SAMB key (X, l, Gamma, n, p, s, k, "q") and component (T -&gt; Q, M -&gt; G).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        group (Group): group.</span>
+<span class="sd">        key (tuple): atomic SAMB key.</span>
+<span class="sd">        comp (int): component.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (sympy) -- polynomial in x, y, z.</span>
+<span class="sd">    """</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">Gamma</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">key</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"T"</span><span class="p">:</span> <span class="s2">"Q"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">:</span> <span class="s2">"G"</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">sp</span><span class="o">.</span><span class="n">sympify</span><span class="p">(</span><span class="n">group</span><span class="o">.</span><span class="n">harmonics</span><span class="p">[(</span><span class="n">X</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">Gamma</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">)][</span><span class="mi">0</span><span class="p">][</span><span class="n">comp</span><span class="p">])</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="combined_site_bond">
+<a class="viewcode-back" href="../../../src/api_util/util_samb_figure.html#multipie.util.util_samb_figure.combined_site_bond">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">combined_site_bond</span><span class="p">(</span><span class="n">mm</span><span class="p">,</span> <span class="n">usamb</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Site or bond of a combined SAMB.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        mm (MaterialModel): model.</span>
+<span class="sd">        usamb (UniqueSAMBType): unique SAMB type of the combined SAMB.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (str) -- site or bond, see "wyckoff".</span>
+<span class="sd">    """</span>
+    <span class="n">st</span> <span class="o">=</span> <span class="n">usamb</span><span class="o">.</span><span class="n">samb_type</span>
+    <span class="k">for</span> <span class="n">sb</span><span class="p">,</span> <span class="n">wp</span> <span class="ow">in</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"wyckoff"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">wp</span> <span class="o">!=</span> <span class="n">st</span><span class="o">.</span><span class="n">wyckoff</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="s2">";"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sb</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"@"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">wp</span> <span class="ow">and</span> <span class="n">sb</span> <span class="o">==</span> <span class="n">st</span><span class="o">.</span><span class="n">head</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">sb</span>
+        <span class="k">elif</span> <span class="n">sb</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">st</span><span class="o">.</span><span class="n">head</span><span class="si">}</span><span class="s2">;</span><span class="si">{</span><span class="n">st</span><span class="o">.</span><span class="n">tail</span><span class="si">}</span><span class="s2">"</span> <span class="ow">and</span> <span class="nb">int</span><span class="p">(</span><span class="n">sb</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span> <span class="o">==</span> <span class="n">usamb</span><span class="o">.</span><span class="n">neighbor</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">sb</span>
+    <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"site/bond for </span><span class="si">{</span><span class="n">usamb</span><span class="si">}</span><span class="s2"> is not found."</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_centers</span><span class="p">(</span><span class="n">mm</span><span class="p">,</span> <span class="n">site_bond</span><span class="p">):</span>
+    <span class="k">if</span> <span class="s2">";"</span> <span class="ow">in</span> <span class="n">site_bond</span><span class="p">:</span>
+        <span class="n">cell</span> <span class="o">=</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"bond"</span><span class="p">][</span><span class="s2">"cell"</span><span class="p">][</span><span class="n">site_bond</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="o">.</span><span class="n">center</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">cell</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">b</span><span class="o">.</span><span class="n">vector</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">cell</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">cell</span> <span class="o">=</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"site"</span><span class="p">][</span><span class="s2">"cell"</span><span class="p">][</span><span class="n">site_bond</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">position</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">cell</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="kc">None</span>
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="center_polynomials">
+<a class="viewcode-back" href="../../../src/api_util/util_samb_figure.html#multipie.util.util_samb_figure.center_polynomials">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">center_polynomials</span><span class="p">(</span><span class="n">mm</span><span class="p">,</span> <span class="n">terms</span><span class="p">,</span> <span class="n">site_bond</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Polynomials f_X at the centers of a site or bond cluster.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        mm (MaterialModel): model.</span>
+<span class="sd">        terms (list): [(coeff, O_atomic (sympy), atomic type X, cluster key, cluster comp.)].</span>
+<span class="sd">        site_bond (str): site or bond.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (ndarray) -- centers (fractional).</span>
+<span class="sd">        - (ndarray or None) -- bond vectors (fractional).</span>
+<span class="sd">        - (dict) -- X -&gt; [polynomial at each center].</span>
+<span class="sd">        - (ndarray) -- bool, direction of the bond is shown ?</span>
+<span class="sd">    """</span>
+    <span class="n">wp</span> <span class="o">=</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"wyckoff"</span><span class="p">][</span><span class="n">site_bond</span><span class="p">]</span>
+    <span class="n">centers</span><span class="p">,</span> <span class="n">vectors</span> <span class="o">=</span> <span class="n">_centers</span><span class="p">(</span><span class="n">mm</span><span class="p">,</span> <span class="n">site_bond</span><span class="p">)</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">centers</span><span class="p">)</span>
+    <span class="n">is_bond</span> <span class="o">=</span> <span class="s2">";"</span> <span class="ow">in</span> <span class="n">site_bond</span>
+
+    <span class="n">poly</span> <span class="o">=</span> <span class="p">{</span><span class="n">X</span><span class="p">:</span> <span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">S</span><span class="p">(</span><span class="mi">0</span><span class="p">)]</span> <span class="o">*</span> <span class="n">N</span> <span class="k">for</span> <span class="n">X</span> <span class="ow">in</span> <span class="s2">"QGTM"</span><span class="p">}</span>
+    <span class="n">directed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">O</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">ckey</span><span class="p">,</span> <span class="n">ccomp</span> <span class="ow">in</span> <span class="n">terms</span><span class="p">:</span>
+        <span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">mm</span><span class="p">[</span><span class="s2">"cluster_samb"</span><span class="p">][</span><span class="n">wp</span><span class="p">][</span><span class="n">ckey</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="n">ccomp</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">antisym</span> <span class="o">=</span> <span class="n">is_bond</span> <span class="ow">and</span> <span class="n">ckey</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"T"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+            <span class="n">w</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sympify</span><span class="p">(</span><span class="n">Y</span><span class="p">[</span><span class="n">i</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">Y</span><span class="p">)])</span>
+            <span class="k">if</span> <span class="n">antisym</span><span class="p">:</span>
+                <span class="n">w</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">im</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">w</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">directed</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">|=</span> <span class="n">antisym</span>
+                <span class="n">poly</span><span class="p">[</span><span class="n">X</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="o">+=</span> <span class="n">sp</span><span class="o">.</span><span class="n">sympify</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">*</span> <span class="n">w</span> <span class="o">*</span> <span class="n">O</span>
+    <span class="n">poly</span> <span class="o">=</span> <span class="p">{</span><span class="n">X</span><span class="p">:</span> <span class="p">[</span><span class="n">sp</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">lst</span><span class="p">]</span> <span class="k">for</span> <span class="n">X</span><span class="p">,</span> <span class="n">lst</span> <span class="ow">in</span> <span class="n">poly</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="k">return</span> <span class="n">centers</span><span class="p">,</span> <span class="n">vectors</span><span class="p">,</span> <span class="n">poly</span><span class="p">,</span> <span class="n">directed</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="samb_figure_type">
+<a class="viewcode-back" href="../../../src/api_util/util_samb_figure.html#multipie.util.util_samb_figure.samb_figure_type">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">samb_figure_type</span><span class="p">(</span><span class="n">tag</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Kind of a SAMB tag.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        tag (str): "x1", "y2", "z3", ...</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (str) -- "atomic", "cluster" or "combined".</span>
+<span class="sd">    """</span>
+    <span class="n">kind</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="s2">"atomic"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="s2">"cluster"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">:</span> <span class="s2">"combined"</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">tag</span><span class="p">[:</span><span class="mi">1</span><span class="p">])</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">tag</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid SAMB tag for samb_figure, </span><span class="si">{</span><span class="n">tag</span><span class="si">!r}</span><span class="s2"> (x: atomic, y: cluster, z: combined, e.g. 'z3')."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">kind</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="select_samb_figure">
+<a class="viewcode-back" href="../../../src/api_util/util_samb_figure.html#multipie.util.util_samb_figure.select_samb_figure">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">select_samb_figure</span><span class="p">(</span><span class="n">mm</span><span class="p">,</span> <span class="n">samb_figure</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    SAMBs to draw.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        mm (MaterialModel): model.</span>
+<span class="sd">        samb_figure (bool or list): True for all the atomic SAMBs, and the cluster and combined SAMBs of the sites and</span>
+<span class="sd">            of the bonds with neighbor &lt; qtdraw/max_neighbor, or list of tags, e.g. ["x1", "y2", "z3"].</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (list) -- tags.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">samb_figure</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">max_neighbor</span> <span class="o">=</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"qtdraw_prop"</span><span class="p">][</span><span class="s2">"max_neighbor"</span><span class="p">]</span>
+        <span class="n">site_bond</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"wyckoff"</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">";"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span> <span class="o">&lt;</span> <span class="n">max_neighbor</span><span class="p">]</span>
+        <span class="n">wps</span> <span class="o">=</span> <span class="p">{</span><span class="n">mm</span><span class="p">[</span><span class="s2">"wyckoff"</span><span class="p">][</span><span class="n">s</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">site_bond</span><span class="p">}</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">yn</span> <span class="k">for</span> <span class="n">yn</span><span class="p">,</span> <span class="p">(</span><span class="n">wp</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"cluster_id"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">wp</span> <span class="ow">in</span> <span class="n">wps</span><span class="p">]</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="p">[</span><span class="n">zn</span> <span class="k">for</span> <span class="n">zn</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">usamb</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"combined_id"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">combined_site_bond</span><span class="p">(</span><span class="n">mm</span><span class="p">,</span> <span class="n">usamb</span><span class="p">)</span> <span class="ow">in</span> <span class="n">site_bond</span><span class="p">]</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">mm</span><span class="p">[</span><span class="s2">"atomic_id"</span><span class="p">]</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="o">+</span> <span class="n">y</span> <span class="o">+</span> <span class="n">z</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">samb_figure</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">samb_figure</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"samb_figure must be True, False, or a list of SAMB tags, not </span><span class="si">{</span><span class="n">samb_figure</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="n">id_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"atomic"</span><span class="p">:</span> <span class="s2">"atomic_id"</span><span class="p">,</span> <span class="s2">"cluster"</span><span class="p">:</span> <span class="s2">"cluster_id"</span><span class="p">,</span> <span class="s2">"combined"</span><span class="p">:</span> <span class="s2">"combined_id"</span><span class="p">}</span>
+    <span class="n">tags</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">tag</span> <span class="ow">in</span> <span class="n">samb_figure</span><span class="p">:</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="n">samb_figure_type</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">mm</span><span class="p">[</span><span class="n">id_dict</span><span class="p">[</span><span class="n">kind</span><span class="p">]]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2"> SAMB in samb_figure, </span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">tags</span><span class="p">:</span>
+            <span class="n">tags</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">tags</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="draw_structure">
+<a class="viewcode-back" href="../../../src/api_util/util_samb_figure.html#multipie.util.util_samb_figure.draw_structure">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_structure</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="n">mm</span><span class="p">,</span> <span class="n">site_bond</span><span class="o">=</span><span class="p">()):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Set the crystal and draw the sites (and the bonds of the SAMB).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        qtdraw (PyVistaWidget): QtDraw widget.</span>
+<span class="sd">        mm (MaterialModel): model.</span>
+<span class="sd">        site_bond (list, optional): sites or bonds of the SAMB (bonds are drawn in white).</span>
+<span class="sd">    """</span>
+    <span class="n">qtdraw</span><span class="o">.</span><span class="n">set_crystal</span><span class="p">(</span><span class="n">mm</span><span class="p">[</span><span class="s2">"crystal"</span><span class="p">])</span>
+    <span class="n">qtdraw</span><span class="o">.</span><span class="n">set_unit_cell</span><span class="p">(</span><span class="n">mm</span><span class="p">[</span><span class="s2">"cell_info"</span><span class="p">][</span><span class="s2">"cell"</span><span class="p">])</span>
+    <span class="n">qtdraw</span><span class="o">.</span><span class="n">set_cell</span><span class="p">(</span><span class="s2">"off"</span> <span class="k">if</span> <span class="n">mm</span><span class="o">.</span><span class="n">group</span><span class="o">.</span><span class="n">is_point_group</span> <span class="k">else</span> <span class="s2">"single"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">sb</span><span class="p">,</span> <span class="n">sites</span> <span class="ow">in</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"site"</span><span class="p">][</span><span class="s2">"cell"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">plot_site</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="n">sb</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s</span><span class="o">.</span><span class="n">position</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sites</span><span class="p">]),</span> <span class="n">rep</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">sb</span> <span class="ow">in</span> <span class="n">site_bond</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">";"</span> <span class="ow">in</span> <span class="n">sb</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"bond"</span><span class="p">][</span><span class="s2">"cell"</span><span class="p">][</span><span class="n">sb</span><span class="p">]:</span>
+                <span class="n">qtdraw</span><span class="o">.</span><span class="n">add_bond</span><span class="p">(</span>
+                    <span class="n">position</span><span class="o">=</span><span class="n">b</span><span class="o">.</span><span class="n">center</span><span class="p">,</span>
+                    <span class="n">direction</span><span class="o">=</span><span class="n">b</span><span class="o">.</span><span class="n">vector</span><span class="p">,</span>
+                    <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+                    <span class="n">color2</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+                    <span class="n">width</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span>
+                    <span class="n">cartesian</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                    <span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
+                    <span class="n">name</span><span class="o">=</span><span class="n">sb</span><span class="p">,</span>
+                <span class="p">)</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="samb_figure_size">
+<a class="viewcode-back" href="../../../src/api_util/util_samb_figure.html#multipie.util.util_samb_figure.samb_figure_size">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">samb_figure_size</span><span class="p">(</span><span class="n">mm</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Lobe length for the max. abs(f) of cluster and combined SAMBs: SAMB_FIGURE_SIZE_RATIO times the shortest bond of the</span>
+<span class="sd">    model (0.1 times the shortest cell length without bonds).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        mm (MaterialModel): model.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        - (float) -- lobe length.</span>
+<span class="sd">    """</span>
+    <span class="n">distance</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">distance</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"bond"</span><span class="p">][</span><span class="s2">"representative"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+    <span class="k">if</span> <span class="n">distance</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">SAMB_FIGURE_SIZE_RATIO</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="n">distance</span><span class="p">)</span>
+    <span class="n">cell</span> <span class="o">=</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"cell_info"</span><span class="p">][</span><span class="s2">"cell"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">cell</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">])</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="draw_bond_flow">
+<a class="viewcode-back" href="../../../src/api_util/util_samb_figure.html#multipie.util.util_samb_figure.draw_bond_flow">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_bond_flow</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="n">mm</span><span class="p">,</span> <span class="n">site_bond</span><span class="p">,</span> <span class="n">ckey</span><span class="p">,</span> <span class="n">comp</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"samb"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Draw an antisymmetric (T, M) bond cluster SAMB as arrows along the bonds.</span>
+
+<span class="sd">    The weight Im(Y) refers to the bond direction (tail to head): each bond has an arrow along +vector for Im(Y) &gt; 0 and</span>
+<span class="sd">    along -vector for Im(Y) &lt; 0 (the flow, like a bond current), with the length proportional to abs(Im(Y)). Each arrow</span>
+<span class="sd">    is a T (an imaginary hopping), drawn in one color; the type of the cluster (T or M) is that of the whole pattern,</span>
+<span class="sd">    e.g. circulating flows for an M-type cluster.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        qtdraw (PyVistaWidget): QtDraw widget.</span>
+<span class="sd">        mm (MaterialModel): model.</span>
+<span class="sd">        site_bond (list): bonds of the cluster.</span>
+<span class="sd">        ckey (tuple): cluster SAMB key.</span>
+<span class="sd">        comp (int): component.</span>
+<span class="sd">        name (str, optional): group name.</span>
+<span class="sd">    """</span>
+    <span class="n">wp</span> <span class="o">=</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"wyckoff"</span><span class="p">][</span><span class="n">site_bond</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">mm</span><span class="p">[</span><span class="s2">"cluster_samb"</span><span class="p">][</span><span class="n">wp</span><span class="p">][</span><span class="n">ckey</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="n">comp</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">im</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">sympify</span><span class="p">(</span><span class="n">v</span><span class="p">)))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">Y</span><span class="p">])</span>
+    <span class="n">wmax</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mf">1e-12</span><span class="p">)</span>
+    <span class="n">dmin</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">distance</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"bond"</span><span class="p">][</span><span class="s2">"representative"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">for</span> <span class="n">sb</span> <span class="ow">in</span> <span class="n">site_bond</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">mm</span><span class="p">[</span><span class="s2">"bond"</span><span class="p">][</span><span class="s2">"cell"</span><span class="p">][</span><span class="n">sb</span><span class="p">]):</span>
+            <span class="n">wi</span> <span class="o">=</span> <span class="n">w</span><span class="p">[</span><span class="n">i</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">)]</span>
+            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">wi</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-8</span> <span class="o">*</span> <span class="n">wmax</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">wi</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">vector</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="n">_flow_arrow</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="n">b</span><span class="o">.</span><span class="n">center</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">BOND_FLOW_LENGTH</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">wi</span><span class="p">)</span> <span class="o">/</span> <span class="n">wmax</span><span class="p">,</span> <span class="n">dmin</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_flow_arrow</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">vector</span><span class="p">,</span> <span class="n">fraction</span><span class="p">,</span> <span class="n">dmin</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Red arrow (a T, an imaginary hopping) at a bond center along vector, with the length fraction * |vector|.</span>
+<span class="sd">    """</span>
+    <span class="n">qtdraw</span><span class="o">.</span><span class="n">add_vector</span><span class="p">(</span>
+        <span class="n">position</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+        <span class="n">direction</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">vector</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span>
+        <span class="n">length</span><span class="o">=-</span><span class="n">fraction</span><span class="p">,</span>
+        <span class="n">width</span><span class="o">=</span><span class="n">BOND_FLOW_WIDTH</span> <span class="o">*</span> <span class="n">dmin</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="n">BOND_FLOW_COLOR</span><span class="p">,</span>
+        <span class="n">cartesian</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="draw_samb_figure">
+<a class="viewcode-back" href="../../../src/api_util/util_samb_figure.html#multipie.util.util_samb_figure.draw_samb_figure">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">draw_samb_figure</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="n">mm</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">axial_style</span><span class="o">=</span><span class="s2">"arrow"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Draw an atomic (x), cluster (y) or combined (z) SAMB.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        qtdraw (PyVistaWidget): QtDraw widget.</span>
+<span class="sd">        mm (MaterialModel): model.</span>
+<span class="sd">        tag (str): SAMB tag, "x1", "y2", "z3", ...</span>
+<span class="sd">        size (float, optional): lobe length for the max. abs(f) (cluster and combined SAMB), default: samb_figure_size(mm).</span>
+<span class="sd">        axial_style (str, optional): "arrow" or "ring".</span>
+<span class="sd">    """</span>
+    <span class="n">kind</span> <span class="o">=</span> <span class="n">samb_figure_type</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">size</span> <span class="o">=</span> <span class="n">samb_figure_size</span><span class="p">(</span><span class="n">mm</span><span class="p">)</span>
+    <span class="n">qtdraw</span><span class="o">.</span><span class="n">clear_data</span><span class="p">()</span>
+    <span class="n">qtdraw</span><span class="o">.</span><span class="n">set_model</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mm</span><span class="p">[</span><span class="s1">'model'</span><span class="p">]</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"cell_info"</span><span class="p">][</span><span class="s2">"A"</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"atomic"</span><span class="p">:</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">comp</span> <span class="o">=</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"atomic_id"</span><span class="p">][</span><span class="n">tag</span><span class="p">]</span>
+        <span class="n">qtdraw</span><span class="o">.</span><span class="n">set_crystal</span><span class="p">(</span><span class="n">mm</span><span class="p">[</span><span class="s2">"crystal"</span><span class="p">])</span>
+        <span class="n">qtdraw</span><span class="o">.</span><span class="n">set_unit_cell</span><span class="p">(</span><span class="n">mm</span><span class="p">[</span><span class="s2">"cell_info"</span><span class="p">][</span><span class="s2">"cell"</span><span class="p">])</span>
+        <span class="n">qtdraw</span><span class="o">.</span><span class="n">set_cell</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+        <span class="n">poly</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span> <span class="n">harmonic_expression</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">group</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">comp</span><span class="p">)}</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">max_abs</span><span class="p">(</span><span class="n">poly</span><span class="p">[</span><span class="n">key</span><span class="p">[</span><span class="mi">0</span><span class="p">]]),</span> <span class="mf">1e-12</span><span class="p">)</span>
+        <span class="n">draw_center</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">poly</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">SAMB_FIGURE_SIZE_ATOMIC</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">axial_style</span><span class="o">=</span><span class="n">axial_style</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">tag</span><span class="p">)</span>
+        <span class="n">qtdraw</span><span class="o">.</span><span class="n">add_site</span><span class="p">(</span><span class="n">position</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">size</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">tag</span><span class="p">)</span>
+        <span class="k">return</span>
+
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"cluster"</span><span class="p">:</span>  <span class="c1"># atomic SAMB = Q0.</span>
+        <span class="n">wp</span><span class="p">,</span> <span class="n">ckey</span><span class="p">,</span> <span class="n">comp</span> <span class="o">=</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"cluster_id"</span><span class="p">][</span><span class="n">tag</span><span class="p">]</span>
+        <span class="n">site_bond</span> <span class="o">=</span> <span class="p">[</span><span class="n">sb</span> <span class="k">for</span> <span class="n">sb</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"wyckoff"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">w</span> <span class="o">==</span> <span class="n">wp</span><span class="p">]</span>
+        <span class="k">if</span> <span class="s2">"@"</span> <span class="ow">in</span> <span class="n">wp</span> <span class="ow">and</span> <span class="n">ckey</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"T"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">):</span>  <span class="c1"># antisymmetric bond cluster: flow along the bonds.</span>
+            <span class="n">draw_structure</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="n">mm</span><span class="p">,</span> <span class="n">site_bond</span><span class="p">)</span>
+            <span class="n">draw_bond_flow</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="n">mm</span><span class="p">,</span> <span class="n">site_bond</span><span class="p">,</span> <span class="n">ckey</span><span class="p">,</span> <span class="n">comp</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">tag</span><span class="p">)</span>
+            <span class="k">return</span>
+        <span class="n">terms</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">1</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">S</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"Q"</span><span class="p">,</span> <span class="n">ckey</span><span class="p">,</span> <span class="n">comp</span><span class="p">)]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">usamb</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"combined_id"</span><span class="p">][</span><span class="n">tag</span><span class="p">]</span>
+        <span class="n">lc</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">mm</span><span class="o">.</span><span class="n">Z</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+        <span class="n">site_bond</span> <span class="o">=</span> <span class="p">[</span><span class="n">combined_site_bond</span><span class="p">(</span><span class="n">mm</span><span class="p">,</span> <span class="n">usamb</span><span class="p">)]</span>
+        <span class="n">terms</span> <span class="o">=</span> <span class="p">[(</span><span class="n">cg</span><span class="p">,</span> <span class="n">harmonic_expression</span><span class="p">(</span><span class="n">mm</span><span class="o">.</span><span class="n">group</span><span class="p">,</span> <span class="n">akey</span><span class="p">,</span> <span class="n">acomp</span><span class="p">),</span> <span class="n">akey</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ckey</span><span class="p">,</span> <span class="n">ccomp</span><span class="p">)</span> <span class="k">for</span> <span class="n">cg</span><span class="p">,</span> <span class="n">akey</span><span class="p">,</span> <span class="n">acomp</span><span class="p">,</span> <span class="n">ckey</span><span class="p">,</span> <span class="n">ccomp</span> <span class="ow">in</span> <span class="n">lc</span><span class="p">]</span>
+
+    <span class="n">draw_structure</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="n">mm</span><span class="p">,</span> <span class="n">site_bond</span><span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="n">center_polynomials</span><span class="p">(</span><span class="n">mm</span><span class="p">,</span> <span class="n">terms</span><span class="p">,</span> <span class="n">sb</span><span class="p">)</span> <span class="k">for</span> <span class="n">sb</span> <span class="ow">in</span> <span class="n">site_bond</span><span class="p">]</span>
+    <span class="n">scale</span> <span class="o">=</span> <span class="nb">max</span><span class="p">([</span><span class="n">max_abs</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">poly</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">data</span> <span class="k">for</span> <span class="n">lst</span> <span class="ow">in</span> <span class="n">poly</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">lst</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mf">1e-12</span><span class="p">])</span>
+    <span class="n">dmin</span> <span class="o">=</span> <span class="nb">min</span><span class="p">([</span><span class="nb">float</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">distance</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">mm</span><span class="p">[</span><span class="s2">"bond"</span><span class="p">][</span><span class="s2">"representative"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span> <span class="o">+</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">centers</span><span class="p">,</span> <span class="n">vectors</span><span class="p">,</span> <span class="n">poly</span><span class="p">,</span> <span class="n">directed</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">centers</span><span class="p">):</span>
+            <span class="n">p</span> <span class="o">=</span> <span class="p">{</span><span class="n">X</span><span class="p">:</span> <span class="n">poly</span><span class="p">[</span><span class="n">X</span><span class="p">][</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">X</span> <span class="ow">in</span> <span class="s2">"QGTM"</span><span class="p">}</span>
+            <span class="k">if</span> <span class="n">directed</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+                <span class="c1"># antisymmetric bond: (atomic part) x T, the T being the flow along the bond (red arrow).</span>
+                <span class="n">nz</span> <span class="o">=</span> <span class="p">{</span><span class="n">X</span><span class="p">:</span> <span class="n">e</span> <span class="k">for</span> <span class="n">X</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">e</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">}</span>
+                <span class="k">if</span> <span class="nb">list</span><span class="p">(</span><span class="n">nz</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"Q"</span><span class="p">]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">nz</span><span class="p">[</span><span class="s2">"Q"</span><span class="p">]</span><span class="o">.</span><span class="n">free_symbols</span><span class="p">:</span>  <span class="c1"># atomic Q0: the sign goes to the arrow, as y.</span>
+                    <span class="n">val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">nz</span><span class="p">[</span><span class="s2">"Q"</span><span class="p">])</span> <span class="o">/</span> <span class="n">scale</span>
+                    <span class="n">_flow_arrow</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">val</span><span class="p">)</span> <span class="o">*</span> <span class="n">vectors</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">BOND_FLOW_LENGTH</span> <span class="o">*</span> <span class="nb">abs</span><span class="p">(</span><span class="n">val</span><span class="p">),</span> <span class="n">dmin</span><span class="p">,</span> <span class="n">tag</span><span class="p">)</span>
+                    <span class="k">continue</span>
+                <span class="n">_flow_arrow</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">vectors</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">BOND_FLOW_LENGTH</span><span class="p">,</span> <span class="n">dmin</span><span class="p">,</span> <span class="n">tag</span><span class="p">)</span>  <span class="c1"># fixed direction, sign in lobes.</span>
+            <span class="n">draw_center</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">axial_style</span><span class="o">=</span><span class="n">axial_style</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">tag</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ==================================================</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_fix_orbital_normals</span><span class="p">(</span><span class="n">actor</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Orbital meshes of QtDraw keep the radial normals of the unit sphere, which shade a lobe facing downward dark with</span>
+<span class="sd">    smooth shading: give the mapper a copy with the normals of the deformed surface (for PNG only).</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span>
+
+    <span class="n">mapper</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">actor</span><span class="p">,</span> <span class="s2">"mapper"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">mapper</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">alg</span> <span class="o">=</span> <span class="n">mapper</span><span class="o">.</span><span class="n">GetInputAlgorithm</span><span class="p">()</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">alg</span><span class="o">.</span><span class="n">GetOutputDataObject</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">alg</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">mapper</span><span class="o">.</span><span class="n">GetInput</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">wrap</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">pv</span><span class="o">.</span><span class="n">PolyData</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"surface"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">array_names</span> <span class="ow">or</span> <span class="s2">"Normals"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">array_names</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">del</span> <span class="n">m</span><span class="o">.</span><span class="n">point_data</span><span class="p">[</span><span class="s2">"Normals"</span><span class="p">]</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">compute_normals</span><span class="p">(</span><span class="n">cell_normals</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">split_vertices</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">consistent_normals</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">nm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">point_data</span><span class="p">[</span><span class="s2">"Normals"</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">nm</span> <span class="o">*</span> <span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">points</span> <span class="o">-</span> <span class="n">m</span><span class="o">.</span><span class="n">points</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">m</span><span class="o">.</span><span class="n">point_data</span><span class="p">[</span><span class="s2">"Normals"</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">nm</span>
+    <span class="n">m</span><span class="o">.</span><span class="n">set_active_scalars</span><span class="p">(</span><span class="s2">"surface"</span><span class="p">)</span>
+    <span class="n">mapper</span><span class="o">.</span><span class="n">SetInputData</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+
+
+<span class="c1"># ==================================================</span>
+<div class="viewcode-block" id="save_samb_png">
+<a class="viewcode-back" href="../../../src/api_util/util_samb_figure.html#multipie.util.util_samb_figure.save_samb_png">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">save_samb_png</span><span class="p">(</span><span class="n">qtdraw</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">view</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="p">(</span><span class="mi">900</span><span class="p">,</span> <span class="mi">900</span><span class="p">)):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Save PNG of the objects of a QtDraw widget, rendered off screen with a white background.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        qtdraw (PyVistaWidget): QtDraw widget.</span>
+<span class="sd">        filename (str): PNG file name.</span>
+<span class="sd">        view (list, optional): view indices [a1,a2,a3] (QtDraw default if None).</span>
+<span class="sd">        window_size (tuple, optional): image size.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pyvista</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pv</span>
+
+    <span class="n">qtdraw</span><span class="o">.</span><span class="n">set_view</span><span class="p">(</span><span class="n">view</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">pv</span><span class="o">.</span><span class="n">Plotter</span><span class="p">(</span><span class="n">off_screen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">window_size</span><span class="o">=</span><span class="n">window_size</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">set_background</span><span class="p">(</span><span class="s2">"white"</span><span class="p">)</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">enable_anti_aliasing</span><span class="p">()</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">enable_lightkit</span><span class="p">()</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">add_light</span><span class="p">(</span><span class="n">pv</span><span class="o">.</span><span class="n">Light</span><span class="p">(</span><span class="n">light_type</span><span class="o">=</span><span class="s2">"headlight"</span><span class="p">,</span> <span class="n">intensity</span><span class="o">=</span><span class="mf">0.45</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">qtdraw</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">actors</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">_fix_orbital_normals</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="s2">"prop"</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">prop</span><span class="p">,</span> <span class="s2">"ambient"</span><span class="p">):</span>
+                <span class="n">a</span><span class="o">.</span><span class="n">prop</span><span class="o">.</span><span class="n">ambient</span> <span class="o">=</span> <span class="mf">0.3</span>
+                <span class="n">a</span><span class="o">.</span><span class="n">prop</span><span class="o">.</span><span class="n">diffuse</span> <span class="o">=</span> <span class="mf">0.75</span>
+            <span class="n">p</span><span class="o">.</span><span class="n">add_actor</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">n</span><span class="p">,</span> <span class="n">reset_camera</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">camera_position</span> <span class="o">=</span> <span class="n">qtdraw</span><span class="o">.</span><span class="n">camera_position</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">parallel_projection</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">reset_camera</span><span class="p">()</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">screenshot</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Hiroaki Kusunose and Rikuto Oiwa
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2021-.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
