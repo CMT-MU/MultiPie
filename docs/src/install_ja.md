@@ -85,6 +85,9 @@ MultiPie は、次のコマンドラインユーティリティを提供しま�
 - `mp_analyze [option] control1 control2 ...`
 
   制御ファイルによって模型を解析します。
+- `mp_convert [option] model control1 control2 ...`
+
+  Ver.2 の模型を変換し（3.2.0 より前の Ver.3 の模型は番号を付け替え）、その制御ファイルの SAMB の重みも変換します。[Ver.2 からの変更点](changes_ja.md)を参照してください。
 
 例については[はじめに](getting_started_ja.md)のガイドを参照してください。
 

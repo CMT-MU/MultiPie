@@ -81,6 +81,9 @@ MultiPie provides the following command-line utilities:
 - `mp_analyze [option] control1 control2 ...`
 
   analyze the model by the control file.
+- `mp_convert [option] model control1 control2 ...`
+
+  convert a model of Ver.2 (or renumber one of Ver.3 before 3.2.0) and the SAMB weights of its controls; see [Changes from Ver.2](changes.md).
 
 See the [Getting Started](getting_started.md) guide for examples.
 

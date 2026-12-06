@@ -151,11 +151,8 @@ Windows の PowerShell では、スクリプトを実行する前に `$env:MULTI
   - **.qtdw**：模型の構造（QtDraw）。
   - **.tex**：模型の情報のソース。
   - **samb**/
-    - **_atomic_samb.qtdw**：原子 SAMB。
-    - **_A-B-..._def.qtdw**：サイトのクラスターの定義（すべてのサイトを 1 つのファイルに）。
-    - **_A-B-....qtdw**：サイトのクラスター SAMB（すべてのサイトを 1 つのファイルに）。
-    - **_A;B_nnn_m_def.qtdw**：A;B（nnn 近接、m）のボンドのクラスターの定義（nnn：近接の次数、3 桁。例：001）。
-    - **_A;B_nnn_m.qtdw**：A;B（nnn 近接、m）のボンドのクラスター SAMB。
+    - **_x1.qtdw**、**_y2.qtdw**、**_z3.qtdw**、...：原子（x）、クラスター（y）、結合（z）SAMB それぞれの図（`samb_figure` を指定したとき。上を参照）。
+    - **_x1.png**、...：同じ図の PNG（`samb_figure_png` が `True` のとき）。
   - **info/**
     - **_hr.dat**：H[R] の行列データ。
     - **_info_output.py**：出力の情報。
@@ -176,6 +173,7 @@ Windows の PowerShell では、スクリプトを実行する前に `$env:MULTI
     - **_eigen_k_path.npz**、**_eigen_k_full.npz**：固有値と固有ベクトル（`output/save_k_path` または `output/save_k_full` が `True` のとき）。
     - **_weight.pdf**：軌道の重みで色付けした分散。
     - **_weight.txt**：軌道の重み付きの分散（`output/dispersion/weight` が `False` でないとき）。
+    - **_z_expectation.py**：SAMB の期待値（`output/z_expectation` を指定したとき）。
     - **plot_dos.gnu**、**plot_weight.gnu**：DOS と軌道の重みを gnuplot で描くためのコマンドスクリプト。
     - **plot_band.gnu**：gnuplot で描くためのコマンドスクリプト。
 
