@@ -99,8 +99,8 @@ def Rl_l1l2(l, l1, l2):
 
     Args:
         l (int): rank of multipole.
-        l1 (int): bra <l1|.
-        l2 (int): ket |l2>.
+        l1 (int): bra ``<l1|``.
+        l2 (int): ket ``|l2>``.
 
     Returns:
         sympy: coefficient
@@ -115,8 +115,8 @@ def Ql_l1l2(l, l1, l2):
 
     Args:
         l (int): rank of multipole.
-        l1 (int): bra <l1|.
-        l2 (int): ket |l2>.
+        l1 (int): bra ``<l1|``.
+        l2 (int): ket ``|l2>``.
 
     Returns:
         sympy: reduced matrix element.
@@ -131,8 +131,8 @@ def Ml_l1l2(l, l1, l2):
 
     Args:
         l (int): rank of multipole.
-        l1 (int): bra <l1|.
-        l2 (int): ket |l2>.
+        l1 (int): bra ``<l1|``.
+        l2 (int): ket ``|l2>``.
 
     Returns:
         sympy: reduced matrix element.
@@ -154,8 +154,8 @@ def Tl_l1l2(l, l1, l2):
 
     Args:
         l (int): rank of multipole.
-        l1 (int): bra <l1|.
-        l2 (int): ket |l2>.
+        l1 (int): bra ``<l1|``.
+        l2 (int): ket ``|l2>``.
 
     Returns:
         sympy: reduced matrix element.
@@ -170,8 +170,8 @@ def Gl_l1l2(l, l1, l2):
 
     Args:
         l (int): rank of multipole.
-        l1 (int): bra <l1|.
-        l2 (int): ket |l2>.
+        l1 (int): bra ``<l1|``.
+        l2 (int): ket ``|l2>``.
 
     Returns:
         sympy: reduced matrix element.
@@ -187,8 +187,8 @@ def Xl_l1l2(X, l, l1, l2):
     Args:
         X (str): "Q"/"M"/"T"/"G".
         l (int): rank of multipole.
-        l1 (int): bra <l1|.
-        l2 (int): ket |l2>.
+        l1 (int): bra ``<l1|``.
+        l2 (int): ket ``|l2>``.
 
     Returns:
         sympy: reduced matrix element.
@@ -205,8 +205,8 @@ def is_zero(X, l, l1, l2):
     Args:
         X (str): "Q"/"M"/"T"/"G".
         l (int): rank of multipole.
-        l1 (int): bra <l1|.
-        l2 (int): ket |l2>.
+        l1 (int): bra ``<l1|``.
+        l2 (int): ket ``|l2>``.
 
     Returns:
         bool: zero ?
@@ -223,14 +223,14 @@ def is_zero(X, l, l1, l2):
 def Xlm_lm(X, l, m, b1, b2):
     """
     matrix element of spinless atomic multipoles (LM basis).
-    <b1|X_{lm}|b2>
+    ``<b1|X_{lm}|b2>``
 
     Args:
         X (str): "Q"/"M"/"T"/"G".
         l (int): rank.
         m (int): component.
-        b1 (list): bra <l1, m1|.
-        b2 (list): ket |l2, m2>.
+        b1 (list): bra ``<l1, m1|``.
+        b2 (list): ket ``|l2, m2>``.
 
     Returns:
         sympy: matrix element.
@@ -296,7 +296,7 @@ def qmtg_map_spinful(X, s, k):
 def atomic_multipole_matrix_lm_basis(X, l, m, s, k, b1, b2):
     """
     matrix element of spinless/spinful multipoles (LMS basis).
-    <b1|X_{lm}^{(s)}(k)|b2>
+    ``<b1|X_{lm}^{(s)}(k)|b2>``
 
     Args:
         X (str): "Q"/"M"/"T"/"G".
@@ -304,8 +304,8 @@ def atomic_multipole_matrix_lm_basis(X, l, m, s, k, b1, b2):
         m (int): component.
         s (int) : 0 (spinless) or 1(spinful).
         k (int) : -s <= k <= s.
-        b1 (list): bra <l1, m1, s1|.
-        b2 (list): ket |l2, m2, s2>.
+        b1 (list): bra ``<l1, m1, s1|``.
+        b2 (list): ket ``|l2, m2, s2>``.
 
     Returns:
         sympy: matrix element.
@@ -338,7 +338,7 @@ def atomic_multipole_matrix_lm_basis(X, l, m, s, k, b1, b2):
 def atomic_multipole_matrix_jm_basis(X, l, m, s, k, b1, b2):
     """
     matrix element of spinless/spinful multipoles (JM basis)
-    <b1|X_{lm}^{(s)}(k)|b2>
+    ``<b1|X_{lm}^{(s)}(k)|b2>``
 
     Args:
         X (str): "Q"/"M"/"T"/"G".
@@ -346,8 +346,8 @@ def atomic_multipole_matrix_jm_basis(X, l, m, s, k, b1, b2):
         m (int): component.
         s (int) : 0 (spinless) or 1(spinful).
         k (int) : -s <= k <= s.
-        b1 (list): bra <J1, M1, l1|.
-        b2 (list): ket |J2, M2, l2>.
+        b1 (list): bra ``<J1, M1, l1|``.
+        b2 (list): ket ``|J2, M2, l2>``.
 
     Returns:
         Matrix: matrix element.
@@ -371,7 +371,7 @@ def atomic_multipole_matrix_jm_basis(X, l, m, s, k, b1, b2):
 def atomic_multipole_matrix(X, l, m, s, k, b1, b2, b_type="lms"):
     """
     matrix element of spinless/spinful multipoles (LMS/JM basis).
-    <b1|X_{lm}^{(s)}(k)|b2>
+    ``<b1|X_{lm}^{(s)}(k)|b2>``
 
     Args:
         X (str): "Q"/"M"/"T"/"G".
@@ -379,8 +379,8 @@ def atomic_multipole_matrix(X, l, m, s, k, b1, b2, b_type="lms"):
         m (int): component.
         s (int) : 0 (spinless) or 1(spinful).
         k (int) : -s <= k <= s.
-        b1 (list): bra <l1, m1, s1|.
-        b2 (list): ket |l2, m2, s2>.
+        b1 (list): bra ``<l1, m1, s1|``.
+        b2 (list): ket ``|l2, m2, s2>``.
         b_type (str, optional): type of basis, ``lms/jml``.
 
     Returns:
