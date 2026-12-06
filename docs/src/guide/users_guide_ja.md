@@ -68,7 +68,7 @@ $$
 | $n$ | `n` | `n != -1` のときだけ |
 | $p$ | `p` | `p != -1` のときだけ。英字で書く（`1 -> a, 2 -> b, ...`） |
 
-`Group.tag_multipole(key, comp=None, latex=False, superscript="")` で記号を作ります。`superscript` が tag です。
+`Group.tag_multipole(key, comp=None, latex=False, superscript="", vector=False, internal=False)` で記号を作ります。`superscript` が tag です。
 
 ```{code-cell} ipython3
 Group.tag_multipole(("Q", 1, "T1u", -1, -1, 0, 0, "q"), 0, latex=True)
@@ -620,10 +620,10 @@ Group.multipolar_harmonics_expression("Q", 1, 0, s=1, k=0, x="q")  # the wrong p
 
 ## 9. チュートリアルと技術文書（PDF）
 
-MultiPie を紹介する PDF の文書が二つあります。MultiPie と QtDraw で多極子と群論を学ぶチュートリアル記事と、MultiPie 3.2.1 の定義とアルゴリズムをまとめた技術文書です。英語版は{ref}`英語のユーザーガイド <tutorial-documents>`にあります。Ver.2 の簡易マニュアルは{ref}`Ver.2 からの変更点 <ja-brief-manual-v2>`にあります。
+MultiPie を紹介する PDF の文書が二つあります。MultiPie と QtDraw で多極子と群論を学ぶチュートリアル記事と、MultiPie 3.6.0 の定義とアルゴリズムをまとめた技術文書です。英語版は{ref}`英語のユーザーガイド <tutorial-documents>`にあります。Ver.2 の簡易マニュアルは{ref}`Ver.2 からの変更点 <ja-brief-manual-v2>`にあります。
 
 :::{note}
-チュートリアルは MultiPie 2.0.7 と QtDraw 3.1.0（Ver.2）向け、技術文書は 3.2.1 向けに書かれています。考え方と作業の流れは Ver.3 でも同じですが、名前や結果の一部が異なります。例えば、f 軌道 `f2`, `f1`, `f3x`, `f3y` の名前が変わり、SAMB の番号や符号が異なることがあります。現在の版については [Ver.2 からの変更点](../changes_ja.md)と上の各節を見てください。
+チュートリアルは MultiPie 2.0.7 と QtDraw 3.1.0（Ver.2）向け、技術文書は 3.6.0 向けに書かれています。考え方と作業の流れは Ver.3 でも同じですが、名前や結果の一部が異なります。例えば、f 軌道 `f2`, `f1`, `f3x`, `f3y` の名前が変わり、SAMB の番号や符号が異なることがあります。現在の版については [Ver.2 からの変更点](../changes_ja.md)と上の各節を見てください。
 :::
 
 ### QtDraw を用いた MultiPie のチュートリアル
@@ -636,4 +636,4 @@ MultiPie を紹介する PDF の文書が二つあります。MultiPie と QtDra
 
 [PDF](../pdf/multipie_docs_ja.pdf)
 
-*MultiPie 技術文書（ver. 3.2.1 対応）*（楠瀬博明）。MultiPie のデータと関数のもとになる定義、規則、アルゴリズムをまとめ、補足を付録に収めたものです。結晶の対称操作（4 種類の結晶群、点群操作とその記号、結晶の座標系、空間群と磁気群、MultiPie での表し方）、調和関数と原子多極子基底（球面・方域（tesseral）・多極子調和関数、点群の調和関数、軌道と内部自由度の基底、原子 SAMB）、応答テンソルの多極子分解（階数 0 から 4、タイプ `Q`、`G`、`T`、`M`）、MultiPie の概要（MultiPie と MultiPieGen の役割、サイトとボンド、多極子のキー、3 種類の SAMB、基底データの生成、結合 SAMB の番号付け、フーリエ変換、射影と原子変数）を扱います。
+*MultiPie 技術文書（ver. 3.6.0 対応）*（楠瀬博明）。MultiPie のデータと関数のもとになる定義、規則、アルゴリズムをまとめ、補足を付録に収めたものです。結晶の対称操作（4 種類の結晶群、点群操作とその記号、結晶の座標系、空間群と磁気群、MultiPie での表し方）、調和関数と原子多極子基底（球面・方域（tesseral）・多極子調和関数、点群の調和関数、軌道と内部自由度の基底、原子 SAMB）、応答テンソルの多極子分解（階数 0 から 4、タイプ `Q`、`G`、`T`、`M`、模型のトレースモーメントと本質的なパラメータ）、MultiPie の概要（MultiPie と MultiPieGen の役割、サイトとボンド、多極子のキー、3 種類の SAMB、基底データの生成、結合 SAMB の番号付け、フーリエ変換、射影と原子変数）を扱います。

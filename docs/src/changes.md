@@ -106,7 +106,7 @@ its xyz polynomial; entries sharing all the other fields are numbered by `p`. Se
   (10 by default in Ver.2). For a space group, the bonds are searched in a range that is enlarged for each bond until
   it contains every site up to the requested neighbor; in Ver.2, a too short `search_cell_range` silently dropped
   neighbor shells and shifted the neighbor numbering.
-- The bands of a model obey the symmetry in the same way; see [Checks by symmetry](materials.md) for the tests that
+- The bands of a model obey the symmetry in the same way; see {ref}`Checks by symmetry <checks-by-symmetry>` for the tests that
   hold across the versions.
 - From 3.2.0, `info/<model>_var.py` gives the head and tail sites of bond 1 (`"bond"`) for each bond cluster, and the
   atomic variables are named by the orbitals only, `g_{head orbital,tail orbital}`, e.g., `g_{pz,pz}` instead of

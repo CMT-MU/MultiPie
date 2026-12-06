@@ -147,11 +147,8 @@ The description of the output files is as follows (with model_name prefixed):
   - **.qtdw** : model structure in QtDraw.
   - **.tex** : model info. source.
   - **samb**/
-    - **_atomic_samb.qtdw** : atomic SAMBs.
-    - **_A-B-..._def.qtdw** : definition of the site clusters (all sites in one file).
-    - **_A-B-....qtdw** : site-cluster SAMBs (all sites in one file).
-    - **_A;B_nnn_m_def.qtdw** : definition of A;B (nnn-neighbor, m) bond cluster (nnn: neighbor, 3 digits, e.g., 001).
-    - **_A;B_nnn_m.qtdw** : A;B (nnn-neighbor, m) bond-cluster SAMBs.
+    - **_x1.qtdw**, **_y2.qtdw**, **_z3.qtdw**, ... : figure of each atomic (x), cluster (y) or combined (z) SAMB (when `samb_figure` is set; see above).
+    - **_x1.png**, ... : the same figures in PNG (when `samb_figure_png` is `True`).
   - **info/**
     - **_hr.dat** : H[R] matrix data.
     - **_info_output.py** : info. of output.
@@ -172,6 +169,7 @@ The description of the output files is as follows (with model_name prefixed):
     - **_eigen_k_path.npz**, **_eigen_k_full.npz** : eigenvalues and eigenvectors (when `output/save_k_path` or `output/save_k_full` is `True`).
     - **_weight.pdf** : dispersion colored by the orbital weight.
     - **_weight.txt** : dispersion with the orbital weight (when `output/dispersion/weight` is not `False`).
+    - **_z_expectation.py** : expectation values of the SAMBs (when `output/z_expectation` is set).
     - **plot_dos.gnu**, **plot_weight.gnu** : command scripts to plot DOS and orbital weight by gnuplot.
     - **plot_band.gnu** : command script to plot by gnuplot.
 
